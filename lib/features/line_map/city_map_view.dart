@@ -17,8 +17,11 @@ import '../../core/utils/links.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models/models.dart';
 import '../../domain/geo/geo.dart';
+import '../../domain/simulation/simulation_state.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../location/location_controller.dart';
+import '../simulation/simulation_controller.dart';
+import '../simulation/simulation_ui.dart';
 
 LatLng _ll(GeoPoint p) => LatLng(p.lat, p.lng);
 
@@ -38,7 +41,9 @@ class _CityMapViewState extends ConsumerState<CityMapView>
     with TickerProviderStateMixin {
   final _map = MapController();
   late final LocationController _location;
+  SimulationController? _sim;
   String? _focusedId;
+  bool _cameraFollowing = false;
   AnimationController? _camera;
 
   @override
@@ -47,12 +52,36 @@ class _CityMapViewState extends ConsumerState<CityMapView>
     // Keep a reference: `ref` must not be used in dispose().
     _location = ref.read(locationProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _location.startTracking();
+      if (!mounted) return;
+      _location.startTracking();
+      final sim = ref.read(simulationControllerProvider.notifier);
+      _sim = sim;
+      sim.attach();
+      sim.snapshot.addListener(_onSimTick);
     });
+  }
+
+  /// Moves the camera with the followed train. Plain `move` (no animation) so
+  /// the map does not restart a tween every frame.
+  void _onSimTick() {
+    if (!mounted) return;
+    final id = ref.read(simulationControllerProvider).followedTrainId;
+    if (id == null) {
+      _cameraFollowing = false;
+      return;
+    }
+    final train = _sim?.snapshot.value.byId(id);
+    final p = train?.position;
+    if (p == null) return;
+    _cameraFollowing = true;
+    _camera?.stop();
+    _map.move(_ll(p), _map.camera.zoom.clamp(14, 17));
   }
 
   @override
   void dispose() {
+    _sim?.snapshot.removeListener(_onSimTick);
+    _sim?.detach();
     _location.stopTracking();
     _camera?.dispose();
     _map.dispose();
@@ -105,6 +134,7 @@ class _CityMapViewState extends ConsumerState<CityMapView>
   void _focus(Station s) {
     if (!kIsWeb) HapticFeedback.selectionClick().ignore();
     setState(() => _focusedId = s.id);
+    _cameraFollowing = false;
     _animateTo(_ll(s.location!), _map.camera.zoom.clamp(14, 17));
   }
 
@@ -114,6 +144,7 @@ class _CityMapViewState extends ConsumerState<CityMapView>
     final t = context.tokens;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final tt = ref.watch(timetableProvider);
+    final sim = ref.watch(simulationControllerProvider);
     final location = ref.watch(locationProvider);
     final fa = ref.watch(
       settingsProvider.select((s) => s.languageCode == 'fa'),
@@ -150,7 +181,9 @@ class _CityMapViewState extends ConsumerState<CityMapView>
             minZoom: 10,
             maxZoom: 18,
             backgroundColor: t.surface2,
-            onTap: (_, _) => setState(() => _focusedId = null),
+            onTap: (_, _) => setState(() {
+              _focusedId = null;
+            }),
             interactionOptions: const InteractionOptions(
               flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
             ),
@@ -206,6 +239,45 @@ class _CityMapViewState extends ConsumerState<CityMapView>
               focusedId: focused?.id,
               persian: fa,
               onTap: _focus,
+            ),
+            ValueListenableBuilder<SimulationSnapshot>(
+              valueListenable: ref
+                  .read(simulationControllerProvider.notifier)
+                  .snapshot,
+              builder: (context, snap, _) {
+                final trains = sim.directionFilter == null
+                    ? snap.trains
+                    : snap.inDirection(sim.directionFilter!);
+                final placed = [
+                  for (final tr in trains)
+                    if (tr.position != null) tr,
+                ];
+                if (placed.isEmpty) return const SizedBox.shrink();
+                return MarkerLayer(
+                  markers: [
+                    for (final tr in placed)
+                      Marker(
+                        point: _ll(tr.position!),
+                        width: 34,
+                        height: 34,
+                        child: GestureDetector(
+                          onTap: () {
+                            ref
+                                .read(simulationControllerProvider.notifier)
+                                .selectTrain(tr.id);
+                            showTrainInfoSheet(context, tr.id);
+                          },
+                          child: _TrainMarker(
+                            bearing: tr.bearingDegrees,
+                            highlighted:
+                                tr.id == sim.selectedTrainId ||
+                                tr.id == sim.followedTrainId,
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
             if (location.position != null)
               MarkerLayer(
@@ -375,6 +447,37 @@ class _MapButton extends StatelessWidget {
                 )
               : Icon(icon, size: 20, color: t.fg),
         ),
+      ),
+    );
+  }
+}
+
+/// Small train marker; the arrow shows the direction of travel.
+class _TrainMarker extends StatelessWidget {
+  const _TrainMarker({required this.bearing, required this.highlighted});
+
+  final double? bearing;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final degrees = ((bearing ?? 0) * 3.141592653589793) / 180;
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: t.primary,
+        border: Border.all(color: Colors.white, width: 2.5),
+        boxShadow: [
+          BoxShadow(
+            color: t.primary.withValues(alpha: 0.45),
+            blurRadius: highlighted ? 14 : 6,
+          ),
+        ],
+      ),
+      child: Transform.rotate(
+        angle: degrees,
+        child: Icon(LucideIcons.arrowUp, size: 15, color: t.onPrimary),
       ),
     );
   }

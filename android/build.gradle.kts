@@ -1,5 +1,12 @@
 allprojects {
     repositories {
+        // Flutter engine jars served from a local maven repo built from the
+        // SDK cache (download.flutter.io is unreachable here).
+        maven {
+            url = uri(File(gradle.gradleUserHomeDir, "local-maven"))
+        }
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
         google()
         mavenCentral()
     }

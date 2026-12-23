@@ -54,3 +54,6 @@ android/key.properties
 lib/l10n/generated/
 android/build/
 android/.kotlin/
+
+# Local Gradle home used to reach maven mirrors (not committed)
+/.gradle-home/

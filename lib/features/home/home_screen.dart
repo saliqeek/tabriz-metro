@@ -13,6 +13,7 @@ import '../../data/models/models.dart';
 import '../../domain/schedule/schedule_engine.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../stations/station_picker.dart';
+import '../simulation/simulation_ui.dart';
 import '../update/update_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -89,18 +90,15 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ),
                   ],
+                  const SizedBox(height: 12),
+                  const SimulationHomePreview(),
                   SectionTitle(
                     l.nextTrains,
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const LiveDot(),
-                        const SizedBox(width: 6),
-                        Text(
-                          l.live,
-                          style: TextStyle(color: t.fgMuted, fontSize: 12),
-                        ),
-                      ],
+                    trailing: Pill(
+                      icon: LucideIcons.clock,
+                      label: l.simBadge,
+                      background: t.surface2,
+                      foreground: t.fgMuted,
                     ),
                   ),
                   for (final d in Direction.values) ...[

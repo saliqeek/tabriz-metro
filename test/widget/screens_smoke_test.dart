@@ -82,7 +82,8 @@ void main() {
           expect(
             e,
             isNull,
-            reason: '$r ($lang/$theme): '
+            reason:
+                '$r ($lang/$theme): '
                 '${e is FlutterError ? e.toStringDeep() : e}',
           );
         }

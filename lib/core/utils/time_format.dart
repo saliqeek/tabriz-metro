@@ -35,6 +35,23 @@ int minutesOfDay(DateTime t) => t.hour * 60 + t.minute;
 /// Local midnight of [t]'s calendar day.
 DateTime dateOnly(DateTime t) => DateTime(t.year, t.month, t.day);
 
+/// Iran has observed UTC+03:30 with no DST since 2022. This returns the
+/// current Asia/Tehran wall-clock as a local [DateTime] so transit maths do
+/// not depend on the device time zone.
+DateTime tehranNow() {
+  final t = DateTime.now().toUtc().add(const Duration(hours: 3, minutes: 30));
+  return DateTime(
+    t.year,
+    t.month,
+    t.day,
+    t.hour,
+    t.minute,
+    t.second,
+    t.millisecond,
+    t.microsecond,
+  );
+}
+
 /// A Jalali (Solar Hijri) date.
 class JalaliDate {
   const JalaliDate(this.year, this.month, this.day);

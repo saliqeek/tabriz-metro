@@ -7,6 +7,7 @@ import '../../core/widgets/common.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'city_map_view.dart';
 import 'schematic_view.dart';
+import '../simulation/simulation_ui.dart';
 
 enum MapMode { schematic, city }
 
@@ -54,6 +55,15 @@ class _LineMapScreenState extends ConsumerState<LineMapScreen> {
                 MapMode.city => const CityMapView(key: ValueKey('city')),
               },
             ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(
+              AppSizes.gutter,
+              8,
+              AppSizes.gutter,
+              8,
+            ),
+            child: SimulationControlBar(),
           ),
         ],
       ),

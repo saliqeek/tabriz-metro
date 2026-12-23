@@ -18,7 +18,7 @@ ThemeData buildTheme(Brightness brightness) {
     onSecondaryContainer: t.line1,
     tertiary: t.success,
     onTertiary: t.onPrimary,
-    error: t.line1,
+    error: t.error,
     onError: t.onPrimary,
     surface: t.surface,
     onSurface: t.fg,

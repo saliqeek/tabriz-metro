@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,10 +11,13 @@ import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models/models.dart';
 import '../../domain/schedule/schedule_engine.dart';
+import '../../domain/simulation/simulation_state.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../simulation/simulation_controller.dart';
+import '../simulation/simulation_ui.dart';
 
-/// Vertical schematic of Line 1 with timetable-derived train positions that
-/// glide along the rail.
+/// Vertical schematic of Line 1. Train positions come from the shared
+/// simulation snapshot, so this view and the city map always agree.
 class SchematicView extends ConsumerStatefulWidget {
   const SchematicView({super.key});
 
@@ -29,39 +30,27 @@ class SchematicView extends ConsumerStatefulWidget {
 }
 
 class _SchematicViewState extends ConsumerState<SchematicView> {
-  Direction _direction = Direction.towardNoor;
   final _scroll = ScrollController();
   final _headerKey = GlobalKey();
-  Timer? _ticker;
-  DateTime? _base;
-  final _sinceBase = Stopwatch();
+  SimulationController? _controller;
   bool _scrolled = false;
 
   @override
   void initState() {
     super.initState();
-    // Smooth train motion: advance the clock locally every second between
-    // the app-wide clock ticks.
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _controller = ref.read(simulationControllerProvider.notifier);
+      _controller!.attach();
     });
   }
 
   @override
   void dispose() {
-    _ticker?.cancel();
+    // Saved in initState: `ref` is unsafe in dispose().
+    _controller?.detach();
     _scroll.dispose();
     super.dispose();
-  }
-
-  DateTime _now(DateTime appNow) {
-    if (_base != appNow) {
-      _base = appNow;
-      _sinceBase
-        ..reset()
-        ..start();
-    }
-    return appNow.add(_sinceBase.elapsed);
   }
 
   void _scrollToRow(int row) {
@@ -81,24 +70,23 @@ class _SchematicViewState extends ConsumerState<SchematicView> {
     final t = context.tokens;
     final tt = ref.watch(timetableProvider);
     final engine = ref.watch(engineProvider);
-    final now = _now(ref.watch(nowProvider));
     final fmt = ref.watch(formatProvider);
     final fa = ref.watch(
       settingsProvider.select((s) => s.languageCode == 'fa'),
     );
     final selected = ref.watch(selectedStationProvider);
+    final sim = ref.watch(simulationControllerProvider);
+    final controller = ref.read(simulationControllerProvider.notifier);
+    final now = sim.time;
     final n = tt.stationCount;
-    final order = _direction == Direction.towardNoor
+    final direction = sim.directionFilter ?? Direction.towardNoor;
+    final order = direction == Direction.towardNoor
         ? List<int>.generate(n, (i) => i)
         : List<int>.generate(n, (i) => n - 1 - i);
     final rowOf = {for (final (row, idx) in order.indexed) idx: row};
-    final positions = engine.trainPositions(_direction, now);
-    final arriving = {
-      for (final p in positions)
-        if (p.progress >= 0.5) p.toIndex,
-    };
     final schedule = engine.scheduleFor(now);
     final selectedRow = rowOf[selected.index]!;
+    final activeCount = controller.snapshot.value.trains.length;
 
     if (!_scrolled) {
       _scrolled = true;
@@ -122,13 +110,14 @@ class _SchematicViewState extends ConsumerState<SchematicView> {
           from: tt.stations[order.first].name(persian: fa),
           to: tt.stations[order.last].name(persian: fa),
           headway: l.headwayEvery(fmt.digits(schedule.headwayMinutes)),
-          running: l.trainsRunning(fmt.digits(positions.length)),
-          onSwap: () => setState(() {
-            _direction = _direction.opposite;
+          running: l.trainsRunning(fmt.digits(activeCount)),
+          onSwap: () {
+            controller.setDirectionFilter(direction.opposite);
+            final mirrored = n - 1 - selectedRow;
             WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _scrollToRow(n - 1 - selectedRow),
+              (_) => _scrollToRow(mirrored),
             );
-          }),
+          },
         ),
         const SizedBox(height: 14),
         Container(
@@ -165,10 +154,9 @@ class _SchematicViewState extends ConsumerState<SchematicView> {
                       station: tt.stations[idx],
                       timetable: tt,
                       isSelected: idx == selected.index,
-                      isArriving: arriving.contains(idx),
-                      next: tt.isEndOfLine(idx, _direction)
+                      next: tt.isEndOfLine(idx, direction)
                           ? null
-                          : engine.nextDeparture(idx, _direction, now),
+                          : engine.nextDeparture(idx, direction, now),
                       now: now,
                       fmt: fmt,
                       persian: fa,
@@ -177,15 +165,39 @@ class _SchematicViewState extends ConsumerState<SchematicView> {
                       ),
                     ),
                   ),
-                for (final p in positions)
-                  AnimatedPositionedDirectional(
-                    key: ValueKey('train-${p.tripIndex}'),
-                    duration: const Duration(seconds: 1),
-                    curve: Curves.linear,
-                    start: SchematicView.railX - 15,
-                    top: (rowOf[p.fromIndex]! + p.progress) * h + h / 2 - 15,
-                    child: _TrainChip(label: l.arriving),
+                Positioned.fill(
+                  child: ValueListenableBuilder<SimulationSnapshot>(
+                    valueListenable: controller.snapshot,
+                    builder: (context, snap, _) {
+                      final trains = sim.directionFilter == null
+                          ? snap.trains
+                          : snap.inDirection(sim.directionFilter!);
+                      return Stack(
+                        children: [
+                          for (final p in trains)
+                            AnimatedPositionedDirectional(
+                              key: ValueKey('train-${p.id}'),
+                              duration: const Duration(milliseconds: 900),
+                              curve: Curves.linear,
+                              start: SchematicView.railX - 15,
+                              top:
+                                  (rowOf[p.fromIndex]! +
+                                          (rowOf[p.toIndex]! -
+                                                  rowOf[p.fromIndex]!) *
+                                              p.progress) *
+                                      h +
+                                  h / 2 -
+                                  15,
+                              child: GestureDetector(
+                                onTap: () => showTrainInfoSheet(context, p.id),
+                                child: const _TrainChip(),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
                   ),
+                ),
               ],
             ),
           ),
@@ -328,28 +340,23 @@ class _DirectionHeader extends StatelessWidget {
 }
 
 class _TrainChip extends StatelessWidget {
-  const _TrainChip({required this.label});
-
-  final String label;
+  const _TrainChip();
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return Semantics(
-      label: label,
-      child: Container(
-        width: 30,
-        height: 30,
-        decoration: BoxDecoration(
-          color: t.primary,
-          shape: BoxShape.circle,
-          border: Border.all(color: t.surface, width: 3),
-          boxShadow: [
-            BoxShadow(color: t.primary.withValues(alpha: 0.45), blurRadius: 10),
-          ],
-        ),
-        child: Icon(LucideIcons.trainFront, size: 14, color: t.onPrimary),
+    return Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: t.primary,
+        shape: BoxShape.circle,
+        border: Border.all(color: t.surface, width: 3),
+        boxShadow: [
+          BoxShadow(color: t.primary.withValues(alpha: 0.45), blurRadius: 10),
+        ],
       ),
+      child: Icon(LucideIcons.trainFront, size: 14, color: t.onPrimary),
     );
   }
 }
@@ -359,7 +366,6 @@ class _StationRow extends StatelessWidget {
     required this.station,
     required this.timetable,
     required this.isSelected,
-    required this.isArriving,
     required this.next,
     required this.now,
     required this.fmt,
@@ -370,7 +376,6 @@ class _StationRow extends StatelessWidget {
   final Station station;
   final Timetable timetable;
   final bool isSelected;
-  final bool isArriving;
   final Departure? next;
   final DateTime now;
   final Fmt fmt;
@@ -465,8 +470,6 @@ class _StationRow extends StatelessWidget {
                 // One tag at a time keeps rows a fixed height.
                 if (isSelected)
                   _Tag(l.youAreHere, t.primarySoft, t.primary)
-                else if (isArriving)
-                  _Tag(l.arriving, t.successSoft, t.success)
                 else if (station.isHub)
                   _Tag(l.hub, t.line1Soft, t.line1),
               ],

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/utils/format.dart';
+import '../core/utils/time_format.dart';
 import '../data/models/models.dart';
 import '../domain/schedule/holiday_calendar.dart';
 import '../domain/schedule/schedule_engine.dart';
@@ -36,10 +37,10 @@ final engineProvider = Provider<ScheduleEngine>((ref) {
 /// Ticks at the start of every minute (and every 15 s for live dots).
 final clockProvider = StreamProvider<DateTime>((ref) {
   final controller = StreamController<DateTime>();
-  controller.add(DateTime.now());
+  controller.add(tehranNow());
   final timer = Timer.periodic(
     const Duration(seconds: 15),
-    (_) => controller.add(DateTime.now()),
+    (_) => controller.add(tehranNow()),
   );
   ref.onDispose(() {
     timer.cancel();
@@ -50,7 +51,7 @@ final clockProvider = StreamProvider<DateTime>((ref) {
 
 /// The current time; override with a fixed value in tests.
 final nowProvider = Provider<DateTime>(
-  (ref) => ref.watch(clockProvider).value ?? DateTime.now(),
+  (ref) => ref.watch(clockProvider).value ?? tehranNow(),
 );
 
 final formatProvider = Provider<Fmt>((ref) {
