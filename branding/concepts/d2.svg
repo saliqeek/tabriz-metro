@@ -1,0 +1,76 @@
+<svg width="1024" height="1024" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <title>مترو تبریز — نمونه ب: نشان گرد</title>
+  <defs>
+    <clipPath id="clipB"><circle cx="256" cy="256" r="196"/></clipPath>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3543"/><stop offset="1" stop-color="#06111C"/></linearGradient>
+    <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C3042"/><stop offset="1" stop-color="#1B6C7E"/></linearGradient>
+    <linearGradient id="brickB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9714A"/><stop offset="1" stop-color="#6B402B"/></linearGradient>
+    <linearGradient id="domeB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C08A5E"/><stop offset="1" stop-color="#7A4A30"/></linearGradient>
+    <linearGradient id="tileB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63E6DC"/><stop offset="1" stop-color="#136C82"/></linearGradient>
+    <linearGradient id="stoneB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E0CDB1"/><stop offset="1" stop-color="#A98F70"/></linearGradient>
+    <linearGradient id="roofB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A86A4"/><stop offset="1" stop-color="#1C4157"/></linearGradient>
+    <linearGradient id="trainB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FBFD"/><stop offset="1" stop-color="#C9DAE3"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgB)"/>
+  <circle cx="256" cy="256" r="200" fill="#0A1B28"/>
+  <g clip-path="url(#clipB)">
+    <rect x="60" y="60" width="392" height="392" fill="url(#skyB)"/>
+    <g fill="#EAF6FA" opacity="0.5"><circle cx="150" cy="120" r="1.8"/><circle cx="316" cy="108" r="1.6"/><circle cx="398" cy="160" r="1.4"/><circle cx="196" cy="98" r="1.3"/></g>
+
+    <!-- Blue Mosque -->
+    <path d="M112 322 C112 266 150 230 196 214 C242 230 280 266 280 322 Z" fill="url(#domeB)"/>
+    <g stroke="#5E3620" stroke-width="1.2" opacity="0.45" fill="none">
+      <path d="M136 322 C136 278 160 246 196 228 M158 322 C158 282 174 252 196 232 M178 322 C178 288 188 258 196 236"/>
+      <path d="M196 214 C168 230 138 264 130 322 M196 214 C224 230 254 264 262 322"/>
+    </g>
+    <rect x="114" y="308" width="164" height="22" fill="url(#tileB)"/>
+    <g stroke="#0B5265" stroke-width="2" opacity="0.7" fill="none"><path d="M126 320 l10 -9 10 9 -10 9z M158 320 l10 -9 10 9 -10 9z M190 320 l10 -9 10 9 -10 9z M222 320 l10 -9 10 9 -10 9z M254 320 l10 -9 10 9 -10 9z"/></g>
+    <path d="M196 214 V186" stroke="#FFB648" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="196" cy="180" r="5" fill="#FFB648"/>
+    <!-- iwan -->
+    <path d="M156 330 V262 C156 244 174 230 196 218 C218 230 236 244 236 262 V330 Z" fill="#0E2A38"/>
+    <path d="M156 330 V262 C156 244 174 230 196 218 C218 230 236 244 236 262 V330" fill="none" stroke="url(#tileB)" stroke-width="10"/>
+    <path d="M166 330 V266 C166 252 180 240 196 230 C212 240 226 252 226 266 V330" fill="none" stroke="#0B5265" stroke-width="2.5"/>
+    <path d="M176 330 C176 302 186 288 196 280 C206 288 216 302 216 330 Z" fill="#07131F"/>
+    <path d="M176 330 C176 302 186 288 196 280 C206 288 216 302 216 330" fill="none" stroke="#FFB648" stroke-width="2.5"/>
+    <!-- brick wings -->
+    <rect x="96" y="320" width="62" height="110" fill="url(#brickB)"/>
+    <rect x="234" y="320" width="62" height="110" fill="url(#brickB)"/>
+    <g stroke="#4E2A1A" stroke-width="1.2" opacity="0.45"><path d="M96 334 H158 M96 348 H158 M96 362 H158 M96 376 H158 M96 390 H158 M96 404 H158 M234 334 H296 M234 348 H296 M234 362 H296 M234 376 H296 M234 390 H296 M234 404 H296"/></g>
+    <g fill="url(#tileB)" opacity="0.9"><rect x="148" y="320" width="10" height="110"/><rect x="234" y="320" width="10" height="110"/></g>
+
+    <!-- Clock tower -->
+    <rect x="360" y="218" width="58" height="212" fill="url(#stoneB)"/>
+    <rect x="406" y="218" width="12" height="212" fill="#000" opacity="0.13"/>
+    <g stroke="#8E7458" stroke-width="1.1" opacity="0.4"><path d="M360 236 H418 M360 252 H418 M360 268 H418 M360 284 H418 M360 300 H418 M360 316 H418 M360 332 H418 M360 348 H418 M360 364 H418 M360 380 H418 M360 396 H418 M360 412 H418"/></g>
+    <g fill="#0B2430" stroke="#FFB648" stroke-width="2">
+      <path d="M370 372 V350 C370 342 375 337 382 332 C389 337 394 342 394 350 V372 Z"/>
+      <path d="M371 314 V294 C371 286 376 281 383 276 C390 281 395 286 395 294 V314 Z"/>
+    </g>
+    <rect x="356" y="416" width="66" height="10" fill="url(#tileB)"/>
+    <rect x="352" y="208" width="74" height="12" rx="3" fill="url(#tileB)"/>
+    <rect x="344" y="190" width="14" height="30" fill="url(#stoneB)"/>
+    <path d="M344 190 C344 183 347 179 351 176 C355 179 358 183 358 190 Z" fill="url(#roofB)"/>
+    <rect x="420" y="190" width="14" height="30" fill="url(#stoneB)"/>
+    <path d="M420 190 C420 183 423 179 427 176 C431 179 434 183 434 190 Z" fill="url(#roofB)"/>
+    <rect x="370" y="166" width="40" height="42" fill="url(#stoneB)"/>
+    <rect x="366" y="162" width="48" height="8" rx="2" fill="url(#tileB)"/>
+    <circle cx="390" cy="186" r="16" fill="#F7FBFD" stroke="#FFB648" stroke-width="4"/>
+    <path d="M390 186 V175 M390 186 L399 192" stroke="#07131F" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="390" cy="186" r="2.3" fill="#FFB648"/>
+    <path d="M372 162 C372 146 381 138 386 128 L390 118 L394 128 C399 138 408 146 408 162 Z" fill="url(#roofB)"/>
+    <path d="M390 118 V96" stroke="#FFB648" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M390 98 L410 104 L390 111 Z" fill="#2FA36B"/>
+
+    <!-- tunnel mouth with train front -->
+    <path d="M172 470 V430 C172 392 200 366 256 344 C312 366 340 392 340 430 V470 Z" fill="#07131F" stroke="#1E6480" stroke-width="16" stroke-linejoin="round"/>
+    <rect x="196" y="360" width="120" height="112" rx="26" fill="url(#trainB)"/>
+    <rect x="212" y="376" width="88" height="48" rx="12" fill="#0B2430"/>
+    <rect x="212" y="436" width="88" height="10" rx="4" fill="#2ED3CB"/>
+    <circle cx="220" cy="458" r="8" fill="#FFB648"/>
+    <circle cx="292" cy="458" r="8" fill="#FFB648"/>
+    <rect x="196" y="468" width="120" height="20" rx="8" fill="#FFB648"/>
+  </g>
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#2ED3CB" stroke-width="9"/>
+  <g stroke="#FFB648" stroke-width="6" stroke-linecap="round" fill="none"><path d="M256 46 V68 M256 444 V466 M46 256 H68 M444 256 H466"/></g>
+</svg>
