@@ -374,6 +374,7 @@
   },
   "ratingTitle": "Enjoying Tabriz Metro?",
   "ratingBody": "Leave a review in Bazaar and rate the app. It helps us improve.",
+  "ratingStarsHint": "How many stars would you give?",
   "ratingRateNow": "Rate and review in Bazaar",
   "ratingLater": "Later",
   "ratingNever": "Don't ask again",

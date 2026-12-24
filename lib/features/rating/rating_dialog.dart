@@ -20,11 +20,18 @@ Future<void> maybeShowRatingPrompt(BuildContext context, WidgetRef ref) async {
   );
 }
 
-class RatingDialog extends ConsumerWidget {
+class RatingDialog extends ConsumerStatefulWidget {
   const RatingDialog({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RatingDialog> createState() => _RatingDialogState();
+}
+
+class _RatingDialogState extends ConsumerState<RatingDialog> {
+  int _stars = 5;
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t = context.tokens;
     final notifier = ref.read(settingsProvider.notifier);
@@ -55,10 +62,44 @@ class RatingDialog extends ConsumerWidget {
           ),
         ],
       ),
-      content: Text(
-        l.ratingBody,
-        textAlign: TextAlign.center,
-        style: TextStyle(color: t.fgMuted, fontSize: 13.5, height: 1.6),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l.ratingBody,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: t.fgMuted, fontSize: 13.5, height: 1.6),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l.ratingStarsHint,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: t.fgMuted,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 1; i <= 5; i++)
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: '$i',
+                  onPressed: () => setState(() => _stars = i),
+                  icon: Icon(
+                    LucideIcons.star,
+                    size: 26,
+                    color: i <= _stars
+                        ? t.warning
+                        : t.fgMuted.withValues(alpha: 0.35),
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
