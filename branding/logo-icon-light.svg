@@ -2,16 +2,24 @@
   <title>Tabriz Metro — app icon, light</title>
   <rect width="512" height="512" rx="116" fill="#F1F6F7"/>
 
-  <path d="M120 386 V268 C120 236 132 214 160 196 C214 162 240 140 256 112 C272 140 298 162 352 196 C380 214 392 236 392 268 V386"
-        fill="none" stroke="#0E8F8C" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 388 V278 C118 244 132 221 160 203 C202 179 224 168 228 160"
+        fill="none" stroke="#0E8F8C" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M394 388 V278 C394 244 380 221 352 203 C310 179 288 168 284 160"
+        fill="none" stroke="#0E8F8C" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <rect x="176" y="228" width="160" height="118" rx="34" fill="#0E8F8C"/>
-  <rect x="198" y="246" width="116" height="48" rx="16" fill="#F1F6F7"/>
-  <circle cx="208" cy="318" r="12" fill="#E08A00"/>
-  <circle cx="304" cy="318" r="12" fill="#E08A00"/>
+  <rect x="226" y="92" width="60" height="68" rx="9" fill="#0E8F8C"/>
+  <path d="M218 92 C218 68 244 60 250 44 L256 32 L262 44 C268 60 294 68 294 92 Z" fill="#0E8F8C"/>
+  <circle cx="256" cy="27" r="6.5" fill="#0E8F8C"/>
+  <circle cx="256" cy="126" r="21" fill="#E08A00"/>
+  <path d="M256 126 V113 M256 126 L266 132" stroke="#07131F" stroke-width="5" stroke-linecap="round" fill="none"/>
 
-  <rect x="84" y="418" width="344" height="16" rx="8" fill="#E08A00"/>
-  <circle cx="108" cy="426" r="17" fill="#F1F6F7" stroke="#E08A00" stroke-width="12"/>
-  <circle cx="256" cy="426" r="17" fill="#F1F6F7" stroke="#E08A00" stroke-width="12"/>
-  <circle cx="404" cy="426" r="17" fill="#F1F6F7" stroke="#E08A00" stroke-width="12"/>
+  <rect x="184" y="262" width="144" height="98" rx="30" fill="#0E8F8C"/>
+  <rect x="206" y="278" width="100" height="42" rx="14" fill="#F1F6F7"/>
+  <circle cx="216" cy="340" r="10" fill="#E08A00"/>
+  <circle cx="296" cy="340" r="10" fill="#E08A00"/>
+
+  <rect x="84" y="420" width="344" height="16" rx="8" fill="#E08A00"/>
+  <circle cx="108" cy="428" r="17" fill="#F1F6F7" stroke="#E08A00" stroke-width="12"/>
+  <circle cx="256" cy="428" r="17" fill="#F1F6F7" stroke="#E08A00" stroke-width="12"/>
+  <circle cx="404" cy="428" r="17" fill="#F1F6F7" stroke="#E08A00" stroke-width="12"/>
 </svg>
