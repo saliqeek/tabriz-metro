@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,7 +60,7 @@ class NotificationService {
       );
       await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_stat_metro'),
           iOS: darwin,
           macOS: darwin,
           linux: LinuxInitializationSettings(defaultActionName: 'Open'),
@@ -112,6 +114,8 @@ class NotificationService {
       'trip_reminders',
       _channelName,
       channelDescription: _channelDesc,
+      icon: 'ic_stat_metro',
+      color: const Color(0xFF0B5F66),
       importance: Importance.high,
       priority: Priority.high,
       category: AndroidNotificationCategory.reminder,
@@ -158,6 +162,8 @@ class NotificationService {
             'trip_active',
             _tripChannelName,
             channelDescription: _tripChannelDesc,
+            icon: 'ic_stat_metro',
+            color: const Color(0xFF0B5F66),
             importance: Importance.low,
             priority: Priority.low,
             ongoing: true,

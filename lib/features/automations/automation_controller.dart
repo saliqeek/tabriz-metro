@@ -144,15 +144,20 @@ class AutomationController {
     final svc = ref.read(notificationServiceProvider);
     ref.read(activeTripProvider.notifier).start(plan);
     _startTripTicker();
-    if (!ref.read(settingsProvider).destinationAlert) return true;
+    if (!ref.read(settingsProvider).destinationAlert) {
+      ref.read(activeTripProvider.notifier).setNotificationsOk(true);
+      return true;
+    }
     final granted = await svc.requestPermission();
+    final ok = granted || !svc.supported;
+    ref.read(activeTripProvider.notifier).setNotificationsOk(ok);
     await svc.cancelBlock(ReminderIds.destination);
     final now = tehranNow();
     for (final r in planTripAlerts(plan: plan, texts: _texts(), now: now)) {
       await svc.schedule(r);
     }
     await _updateOngoing();
-    return granted || !svc.supported;
+    return ok;
   }
 
   /// Ends the active trip and removes its alerts and notification.
@@ -252,10 +257,15 @@ class AutomationController {
 }
 
 class ActiveTrip {
-  const ActiveTrip(this.plan, {this.geofenceFired = false});
+  const ActiveTrip(
+    this.plan, {
+    this.geofenceFired = false,
+    this.notificationsOk = true,
+  });
 
   final TripPlan plan;
   final bool geofenceFired;
+  final bool notificationsOk;
 }
 
 class ActiveTripNotifier extends Notifier<ActiveTrip?> {
@@ -263,6 +273,16 @@ class ActiveTripNotifier extends Notifier<ActiveTrip?> {
   ActiveTrip? build() => null;
 
   void start(TripPlan plan) => state = ActiveTrip(plan);
+
+  void setNotificationsOk(bool ok) {
+    if (state != null) {
+      state = ActiveTrip(
+        state!.plan,
+        geofenceFired: state!.geofenceFired,
+        notificationsOk: ok,
+      );
+    }
+  }
 
   void markGeofenceFired() {
     if (state != null) state = ActiveTrip(state!.plan, geofenceFired: true);

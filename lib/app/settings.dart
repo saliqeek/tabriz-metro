@@ -130,6 +130,9 @@ class AppSettings {
     this.lastTrainReminder = false,
     this.commute = const CommuteConfig(),
     this.locationExplained = false,
+    this.launchCount = 0,
+    this.ratingPrompts = 0,
+    this.ratingDone = false,
   });
 
   factory AppSettings.fromJson(Map<String, dynamic> j) {
@@ -168,6 +171,9 @@ class AppSettings {
         j['commute'] as Map<String, dynamic>? ?? const {},
       ),
       locationExplained: j['locationExplained'] as bool? ?? false,
+      launchCount: (j['launchCount'] as num?)?.toInt() ?? 0,
+      ratingPrompts: (j['ratingPrompts'] as num?)?.toInt() ?? 0,
+      ratingDone: j['ratingDone'] as bool? ?? false,
     );
   }
 
@@ -194,6 +200,19 @@ class AppSettings {
   final bool lastTrainReminder;
   final CommuteConfig commute;
   final bool locationExplained;
+
+  /// Usage counters for the in-app rating prompt.
+  final int launchCount;
+  final int ratingPrompts;
+  final bool ratingDone;
+
+  /// Ask for a rating after the first few launches, then less often.
+  static const ratingThresholds = [3, 8, 15];
+
+  bool get shouldAskRating =>
+      !ratingDone &&
+      ratingPrompts < ratingThresholds.length &&
+      launchCount >= ratingThresholds[ratingPrompts];
 
   ScheduleType? get scheduleOverride => switch (scheduleMode) {
     ScheduleMode.auto => null,
@@ -225,6 +244,9 @@ class AppSettings {
     bool? lastTrainReminder,
     CommuteConfig? commute,
     bool? locationExplained,
+    int? launchCount,
+    int? ratingPrompts,
+    bool? ratingDone,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     textScale: textScale ?? this.textScale,
@@ -251,6 +273,9 @@ class AppSettings {
     lastTrainReminder: lastTrainReminder ?? this.lastTrainReminder,
     commute: commute ?? this.commute,
     locationExplained: locationExplained ?? this.locationExplained,
+    launchCount: launchCount ?? this.launchCount,
+    ratingPrompts: ratingPrompts ?? this.ratingPrompts,
+    ratingDone: ratingDone ?? this.ratingDone,
   );
 
   Map<String, dynamic> toJson() => {
@@ -275,6 +300,9 @@ class AppSettings {
     'lastTrainReminder': lastTrainReminder,
     'commute': commute.toJson(),
     'locationExplained': locationExplained,
+    'launchCount': launchCount,
+    'ratingPrompts': ratingPrompts,
+    'ratingDone': ratingDone,
   };
 }
 
@@ -313,6 +341,20 @@ class SettingsNotifier extends Notifier<AppSettings> {
 
   void selectStation(String stationId) =>
       update((s) => s.copyWith(selectedStationId: stationId));
+
+  /// Counts one app launch and returns the new count.
+  int registerLaunch() {
+    final next = state.launchCount + 1;
+    update((s) => s.copyWith(launchCount: next));
+    return next;
+  }
+
+  /// Marks that the rating dialog was shown (no answer yet).
+  void ratingShown() =>
+      update((s) => s.copyWith(ratingPrompts: s.ratingPrompts + 1));
+
+  /// Stops asking for a rating (rated, or user chose "don't ask again").
+  void ratingFinished() => update((s) => s.copyWith(ratingDone: true));
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(

@@ -94,6 +94,19 @@ class AboutScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: 4),
+          AppCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(LucideIcons.star, color: t.warning),
+              title: Text(
+                l.rateInBazaar,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              trailing: const Icon(LucideIcons.externalLink, size: 16),
+              onTap: openBazaarRating,
+            ),
+          ),
           SectionTitle(l.project),
           AppCard(
             padding: EdgeInsets.zero,

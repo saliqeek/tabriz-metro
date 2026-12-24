@@ -53,7 +53,7 @@ void main() {
     expect(find.text('۹'), findsOneWidget);
     expect(find.text('حرکت ۰۷:۱۰'), findsOneWidget);
     // Eyl Goli is the end of the line toward Eyl Goli.
-    expect(find.text('انتهای خط در این جهت'), findsOneWidget);
+    expect(find.text('انتهای خط در این جهت'), findsWidgets);
     // Bottom navigation labels.
     for (final label in ['خانه', 'نقشه خط', 'زمان‌بندی', 'ایستگاه‌ها']) {
       expect(find.text(label), findsWidgets);

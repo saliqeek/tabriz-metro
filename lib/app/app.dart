@@ -7,6 +7,7 @@ import '../domain/geo/geo.dart';
 import '../features/automations/automation_controller.dart';
 import '../features/automations/notification_service.dart';
 import '../features/location/location_controller.dart';
+import '../features/rating/rating_dialog.dart';
 import '../features/update/update_controller.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'providers.dart';
@@ -62,6 +63,12 @@ class _TabrizMetroAppState extends ConsumerState<TabrizMetroApp> {
     }
 
     await ref.read(updateControllerProvider.notifier).autoCheck();
+
+    // Ask for a Bazaar rating after the user has used the app a few times.
+    final navContext = rootNavigatorKey.currentContext;
+    if (navContext != null && navContext.mounted) {
+      maybeShowRatingPrompt(navContext, ref);
+    }
   }
 
   /// Payloads: `station:<id>` or `trip:<from>:<to>`.

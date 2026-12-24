@@ -313,7 +313,10 @@ class _SimulationHomePreviewState extends ConsumerState<SimulationHomePreview> {
     bool fa,
   ) {
     final terminal = tt.terminalOf(d).name(persian: fa);
-    final best = _nearest(snap, engine, station.index, d, snap.time);
+    final endOfLine = tt.isEndOfLine(station.index, d);
+    final best = endOfLine
+        ? null
+        : _nearest(snap, engine, station.index, d, snap.time);
     final color = d == Direction.towardNoor ? t.primary : t.warning;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -344,7 +347,9 @@ class _SimulationHomePreviewState extends ConsumerState<SimulationHomePreview> {
             Flexible(
               flex: 4,
               child: Text(
-                best == null
+                endOfLine
+                    ? l.endOfLineHere
+                    : best == null
                     ? l.simNoTrainsNow
                     : best.eta == 0 && best.train != null
                     ? l.simAtYourStation

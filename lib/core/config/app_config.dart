@@ -11,6 +11,11 @@ abstract final class AppConfig {
 
   static const developerEmail = 'dev.cfg.ir@gmail.com';
 
+  /// Store listing for ratings and reviews.
+  static const packageId = 'ir.irdev.tabriz_metro';
+  static const bazaarUrl = 'bazaar://details?id=$packageId';
+  static const bazaarWebUrl = 'https://cafebazaar.ir/app/$packageId';
+
   /// User agent for OSM tiles and the GitHub API.
   static const userAgentPackage = 'ir.irdev.tabriz_metro';
 

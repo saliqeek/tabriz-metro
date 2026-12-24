@@ -68,7 +68,7 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
       nextStopLabel = l.departsAt(fmt.clock(plan.boardAt));
     } else if (_now.isBefore(plan.arrival)) {
       final terminal = plan.destination.name(persian: fa);
-      phase = '${l.rideTrain} · ${l.towardStation(terminal)}';
+      phase = '${l.onBoardTrain} · ${l.towardStation(terminal)}';
       remaining = plan.arrival.difference(_now);
       final stops = plan.stops;
       int idx = 0;
@@ -191,7 +191,9 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 3),
                   child: Text(
-                    l.remainingToDestination,
+                    _now.isBefore(plan.boardAt)
+                        ? l.minutesUnit
+                        : l.remainingToDestination,
                     style: TextStyle(
                       color: t.onHero.withValues(alpha: 0.85),
                       fontSize: 13,
@@ -228,10 +230,10 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
                         ),
                       ),
                     ),
-                    AnimatedPositioned(
+                    AnimatedPositionedDirectional(
                       duration: const Duration(milliseconds: 900),
                       curve: Curves.easeInOut,
-                      left: 12 + (w - 24 - 24) * progress.clamp(0.0, 1.0),
+                      start: 12 + (w - 24 - 24) * progress.clamp(0.0, 1.0),
                       top: 6,
                       child: Container(
                         width: 24,
@@ -319,7 +321,9 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  l.tripStartedBody,
+                  trip.notificationsOk
+                      ? l.tripStartedBody
+                      : l.notificationsDenied,
                   style: TextStyle(
                     color: t.onHero.withValues(alpha: 0.8),
                     fontSize: 11.5,
