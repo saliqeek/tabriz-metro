@@ -9,7 +9,7 @@ experience level.
 
 ## Reporting
 
-Report unacceptable behavior privately to the maintainer, Salar, via
+Report unacceptable behavior privately to the maintainer, Salar Havizari, via
 <mailto:dev.cfg.ir@gmail.com>.
 All reports will be handled confidentially. Maintainers may remove, edit or
 reject contributions and temporarily or permanently ban contributors who

@@ -227,7 +227,7 @@ Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributor
 <table>
   <tr>
     <td>
-      <b>Salar</b><br>
+      <b>Salar Havizari</b><br>
       ✉️ <a href="mailto:dev.cfg.ir@gmail.com">dev.cfg.ir@gmail.com</a>
     </td>
   </tr>

@@ -1,0 +1,27 @@
+<svg width="1024" height="1024" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <title>Tabriz Metro — app icon</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0D3340"/>
+      <stop offset="1" stop-color="#07131F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+
+  <!-- Persian onion-pointed portal = Blue Mosque arch + metro tunnel mouth -->
+  <path d="M120 386 V268 C120 236 132 214 160 196 C214 162 240 140 256 112 C272 140 298 162 352 196 C380 214 392 236 392 268 V386"
+        fill="none" stroke="#36D6D0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Metro car front -->
+  <rect x="176" y="228" width="160" height="118" rx="34" fill="#36D6D0"/>
+  <rect x="198" y="246" width="116" height="48" rx="16" fill="#0A2030"/>
+  <circle cx="208" cy="318" r="12" fill="#FFB648"/>
+  <circle cx="304" cy="318" r="12" fill="#FFB648"/>
+
+  <!-- Line 1 rail and three stations -->
+  <rect x="84" y="418" width="344" height="16" rx="8" fill="#FFB648"/>
+  <circle cx="108" cy="426" r="17" fill="#0A2030" stroke="#FFB648" stroke-width="12"/>
+  <circle cx="256" cy="426" r="17" fill="#0A2030" stroke="#FFB648" stroke-width="12"/>
+  <circle cx="404" cy="426" r="17" fill="#0A2030" stroke="#FFB648" stroke-width="12"/>
+</svg>
