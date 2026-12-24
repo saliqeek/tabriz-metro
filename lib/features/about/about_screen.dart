@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -44,11 +43,11 @@ class AboutScreen extends ConsumerWidget {
         ),
         children: [
           Center(
-            child: SvgPicture.asset(
-              'assets/logo/logo-red.svg',
-              width: 96,
-              height: 96,
-              semanticsLabel: l.appTitle,
+            child: Image.asset(
+              'assets/logo/logo-main.png',
+              width: 108,
+              height: 108,
+              semanticLabel: l.appTitle,
             ),
           ),
           const SizedBox(height: 12),

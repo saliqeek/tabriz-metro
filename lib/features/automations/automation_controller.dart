@@ -34,6 +34,15 @@ class L10nReminderTexts implements ReminderTexts {
   @override
   String destinationTitle(String station) => l.notifDestTitle(station);
   @override
+  String boardTitle() => l.notifBoardTitle;
+  @override
+  String boardBody(String station) => l.notifBoardBody(station);
+  @override
+  String arrivalTitle(String station) => l.notifArriveTitle(station);
+  @override
+  String arrivalBody(String station, String time) =>
+      l.notifArriveBody(station, time);
+  @override
   String lastTrainBody(String station, String times) =>
       l.notifLastTrainBody(station, times);
   @override
@@ -55,6 +64,7 @@ class AutomationController {
 
   final Ref ref;
   Timer? _debounce;
+  Timer? _tripTimer;
 
   ReminderTexts _texts() {
     final s = ref.read(settingsProvider);
@@ -128,20 +138,97 @@ class AutomationController {
     }
   }
 
-  /// Schedules the destination alert for [plan] (from "Start trip").
+  /// Starts the trip, schedules its alerts and shows the persistent trip
+  /// notification in the notification bar.
   Future<bool> startTrip(TripPlan plan) async {
     final svc = ref.read(notificationServiceProvider);
     ref.read(activeTripProvider.notifier).start(plan);
+    _startTripTicker();
     if (!ref.read(settingsProvider).destinationAlert) return true;
     final granted = await svc.requestPermission();
     await svc.cancelBlock(ReminderIds.destination);
-    final r = planDestinationAlert(
-      plan: plan,
-      texts: _texts(),
-      now: tehranNow(),
-    );
-    if (r != null) await svc.schedule(r);
+    final now = tehranNow();
+    for (final r in planTripAlerts(plan: plan, texts: _texts(), now: now)) {
+      await svc.schedule(r);
+    }
+    await _updateOngoing();
     return granted || !svc.supported;
+  }
+
+  /// Ends the active trip and removes its alerts and notification.
+  Future<void> stopTrip() async {
+    final svc = ref.read(notificationServiceProvider);
+    _tripTimer?.cancel();
+    _tripTimer = null;
+    await svc.cancelOngoing();
+    await svc.cancelBlock(ReminderIds.destination);
+    ref.read(activeTripProvider.notifier).clear();
+  }
+
+  void _startTripTicker() {
+    _tripTimer?.cancel();
+    _tripTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => _updateOngoing(),
+    );
+  }
+
+  void _onTripCleared() {
+    _tripTimer?.cancel();
+    _tripTimer = null;
+    ref.read(notificationServiceProvider).cancelOngoing().ignore();
+  }
+
+  /// Updates the persistent trip notification with the current phase, next
+  /// station and progress.
+  Future<void> _updateOngoing() async {
+    final trip = ref.read(activeTripProvider);
+    final svc = ref.read(notificationServiceProvider);
+    if (trip == null) return;
+    if (!svc.supported) return;
+    final plan = trip.plan;
+    final s = ref.read(settingsProvider);
+    final l = lookupAppLocalizations(Locale(s.languageCode));
+    final fa = s.languageCode == 'fa';
+    final fmt = ref.read(formatProvider);
+    final now = tehranNow();
+    final String body;
+    var progress = 0;
+    if (!now.isBefore(plan.arrival)) {
+      body = l.notifTripArrived(plan.destination.name(persian: fa));
+      progress = 1000;
+    } else if (now.isBefore(plan.arriveAtOrigin)) {
+      final mins = plan.arriveAtOrigin.difference(now).inMinutes;
+      body = l.notifTripWalk(
+        plan.origin.name(persian: fa),
+        fmt.digits(mins < 1 ? 1 : mins),
+      );
+    } else if (now.isBefore(plan.boardAt)) {
+      body = l.notifTripWait(fmt.clock(plan.boardAt));
+    } else {
+      final total = plan.arrival.difference(plan.boardAt).inMilliseconds;
+      final done = now.difference(plan.boardAt).inMilliseconds;
+      final p = total <= 0 ? 1.0 : (done / total).clamp(0.0, 1.0);
+      progress = (p * 1000).round();
+      var nextName = plan.destination.name(persian: fa);
+      for (final stop in plan.stops) {
+        if (stop.time.isAfter(now)) {
+          nextName = stop.station.name(persian: fa);
+          break;
+        }
+      }
+      final left = plan.arrival.difference(now).inMinutes;
+      body = l.notifTripRide(
+        nextName,
+        fmt.digits(left < 1 ? 1 : left),
+      );
+    }
+    await svc.showOngoing(
+      title: l.notifTripTitle,
+      body: body,
+      progress: progress,
+      payload: 'active',
+    );
   }
 
   /// Foreground geofence: when the rider is within [radius] of the stop
@@ -206,6 +293,12 @@ final automationControllerProvider = Provider<AutomationController>((ref) {
     locationProvider,
     (_, next) => c.onPosition(next.position),
   );
-  ref.onDispose(() => c._debounce?.cancel());
+  ref.listen<ActiveTrip?>(activeTripProvider, (_, next) {
+    if (next == null) c._onTripCleared();
+  });
+  ref.onDispose(() {
+    c._debounce?.cancel();
+    c._tripTimer?.cancel();
+  });
   return c;
 });

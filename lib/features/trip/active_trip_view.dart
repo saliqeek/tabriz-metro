@@ -54,6 +54,8 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
     final arrived = !_now.isBefore(plan.arrival);
     double progress;
     String phase;
+    String? nextStopLabel;
+    String? nextStopEta;
     Duration remaining;
     if (_now.isBefore(plan.arriveAtOrigin)) {
       phase = l.walkToStation(plan.origin.name(persian: fa));
@@ -63,9 +65,10 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
       phase = l.waitForTrain;
       remaining = plan.boardAt.difference(_now);
       progress = 0;
+      nextStopLabel = l.departsAt(fmt.clock(plan.boardAt));
     } else if (_now.isBefore(plan.arrival)) {
-      phase =
-          '${l.rideTrain} · ${l.towardStation(plan.destination.name(persian: fa))}';
+      final terminal = plan.destination.name(persian: fa);
+      phase = '${l.rideTrain} · ${l.towardStation(terminal)}';
       remaining = plan.arrival.difference(_now);
       final stops = plan.stops;
       int idx = 0;
@@ -75,6 +78,12 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
         } else {
           break;
         }
+      }
+      if (idx < stops.length - 1) {
+        final nextStop = stops[idx + 1];
+        nextStopLabel = l.notifDestTitle(nextStop.station.name(persian: fa));
+        final secs = nextStop.time.difference(_now).inSeconds;
+        nextStopEta = l.trainInfoEtaNext(fmt.digits(secs < 0 ? 0 : secs));
       }
       if (idx >= stops.length - 1) {
         progress = 1;
@@ -92,65 +101,150 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
       progress = 1;
     }
 
-    return AppCard(
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [t.hero, t.heroB],
+        ),
+        borderRadius: BorderRadius.circular(AppRadii.card),
+        boxShadow: softShadow(context),
+      ),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Icon(LucideIcons.navigation, color: t.primary),
-              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AppRadii.button),
+                ),
+                child: Icon(LucideIcons.navigation, color: t.onHero, size: 18),
+              ),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   l.activeTrip,
-                  style: const TextStyle(
+                  style: TextStyle(
+                    color: t.onHero,
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                   ),
                 ),
               ),
               TextButton(
-                onPressed: () => ref.read(activeTripProvider.notifier).clear(),
+                onPressed: () =>
+                    ref.read(automationControllerProvider).stopTrip(),
+                style: TextButton.styleFrom(
+                  foregroundColor: t.onHero,
+                  backgroundColor: Colors.white.withValues(alpha: 0.14),
+                ),
                 child: Text(l.cancelTrip),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(phase, style: TextStyle(color: t.fgMuted, fontSize: 13)),
           const SizedBox(height: 12),
+          Text(
+            phase,
+            style: TextStyle(
+              color: t.onHero.withValues(alpha: 0.9),
+              fontSize: 13.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 6),
+          if (arrived)
+            Row(
+              children: [
+                Icon(LucideIcons.checkCircle2, color: t.onHero, size: 26),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l.arrivedAtDestination,
+                    style: TextStyle(
+                      color: t.onHero,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  fmt.digits((remaining.inSeconds / 60).ceil()),
+                  style: TextStyle(
+                    color: t.onHero,
+                    fontSize: 40,
+                    height: 1,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: Text(
+                    l.remainingToDestination,
+                    style: TextStyle(
+                      color: t.onHero.withValues(alpha: 0.85),
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          const SizedBox(height: 14),
           SizedBox(
-            height: 40,
+            height: 36,
             child: LayoutBuilder(
               builder: (context, c) {
                 final w = c.maxWidth;
                 return Stack(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   children: [
                     Container(
                       height: 6,
                       margin: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
-                        color: t.border,
+                        color: Colors.white.withValues(alpha: 0.22),
                         borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Container(
+                        height: 6,
+                        width: 12 + (w - 24) * progress.clamp(0.0, 1.0),
+                        decoration: BoxDecoration(
+                          color: t.onHero,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
                       ),
                     ),
                     AnimatedPositioned(
                       duration: const Duration(milliseconds: 900),
                       curve: Curves.easeInOut,
                       left: 12 + (w - 24 - 24) * progress.clamp(0.0, 1.0),
-                      top: 8,
+                      top: 6,
                       child: Container(
                         width: 24,
                         height: 24,
                         decoration: BoxDecoration(
-                          color: t.primary,
+                          color: t.onHero,
                           shape: BoxShape.circle,
-                          border: Border.all(color: t.surface, width: 2),
+                          border: Border.all(color: t.hero, width: 2),
                         ),
                         child: Icon(
                           LucideIcons.trainFront,
                           size: 12,
-                          color: t.onPrimary,
+                          color: t.hero,
                         ),
                       ),
                     ),
@@ -164,32 +258,76 @@ class _ActiveTripViewState extends ConsumerState<ActiveTripView> {
             children: [
               Text(
                 plan.origin.name(persian: fa),
-                style: const TextStyle(
+                style: TextStyle(
+                  color: t.onHero,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               Text(
                 plan.destination.name(persian: fa),
-                style: const TextStyle(
+                style: TextStyle(
+                  color: t.onHero,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          if (arrived)
-            Text(
-              l.arrivedAtDestination,
-              style: TextStyle(color: t.success, fontWeight: FontWeight.w800),
-            )
-          else
-            Text(
-              '${fmt.digits((remaining.inSeconds / 60).ceil())} '
-              '${l.remainingToDestination}',
-              style: TextStyle(color: t.primary, fontWeight: FontWeight.w800),
+          if (nextStopLabel != null) ...[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(AppRadii.cardSmall),
+              ),
+              child: Row(
+                children: [
+                  Icon(LucideIcons.mapPin, size: 16, color: t.onHero),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      nextStopLabel,
+                      style: TextStyle(
+                        color: t.onHero,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                  if (nextStopEta != null)
+                    Text(
+                      nextStopEta,
+                      style: TextStyle(
+                        color: t.onHero.withValues(alpha: 0.85),
+                        fontSize: 12,
+                      ),
+                    ),
+                ],
+              ),
             ),
+          ],
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Icon(
+                LucideIcons.bellRing,
+                size: 14,
+                color: t.onHero.withValues(alpha: 0.85),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l.tripStartedBody,
+                  style: TextStyle(
+                    color: t.onHero.withValues(alpha: 0.8),
+                    fontSize: 11.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

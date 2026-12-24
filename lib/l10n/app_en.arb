@@ -98,9 +98,21 @@
     }
   },
   "serviceClosedReason": "{name}",
-  "@serviceClosedReason": {"placeholders": {"name": {"type": "String"}}},
+  "@serviceClosedReason": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "nextClosureOn": "Next closure: {date}",
-  "@nextClosureOn": {"placeholders": {"date": {"type": "String"}}},
+  "@nextClosureOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "departure": "Departure",
   "arrival": "Arrival",
   "total": "Total",
@@ -255,5 +267,109 @@
   "trainInfoSourceSimulated": "Scheduled simulation (timetable)",
   "trainInfoFreshness": "Computed for {time} from the bundled timetable",
   "trainInfoNoGeometry": "Route geometry is unavailable; positions cannot be placed on the map.",
-  "close": "Close"
+  "close": "Close",
+  "simLinesTitle": "Trains on the line",
+  "simAtStation": "At {station}",
+  "@simAtStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "simBetween": "Between {from} and {to}",
+  "@simBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "simToYourStation": "{minutes} min to your station",
+  "@simToYourStation": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "simAtYourStation": "At your station now",
+  "simNoTrainsNow": "No train now",
+  "simProgressPercent": "{percent}% of the way",
+  "nextBadge": "Next",
+  "noDirectionService": "No trains depart from this station in this direction.",
+  "tripStartedTitle": "Trip started",
+  "tripStartedBody": "Trip alerts are active. See the train status in the notification bar.",
+  "notifBoardTitle": "Train arrived",
+  "notifBoardBody": "The train is at {station}. Board now.",
+  "@notifBoardBody": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "notifArriveTitle": "You arrived",
+  "@notifArriveTitle": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "notifArriveBody": "{station} — {time}",
+  "@notifArriveBody": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripChannelName": "Active trip",
+  "notifTripChannelDesc": "Live trip status in the notification bar",
+  "notifTripTitle": "Active trip · Tabriz Metro",
+  "notifTripWalk": "Walk to {station} · {minutes} min",
+  "@notifTripWalk": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripWait": "Waiting for the train · departs {time}",
+  "@notifTripWait": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripRide": "Riding to {station} · {minutes} min left",
+  "@notifTripRide": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripArrived": "You arrived at {station}",
+  "@notifTripArrived": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  }
 }

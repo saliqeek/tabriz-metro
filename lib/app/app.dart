@@ -41,6 +41,8 @@ class _TabrizMetroAppState extends ConsumerState<TabrizMetroApp> {
     await svc.init(
       channelName: l.notifChannelName,
       channelDesc: l.notifChannelDesc,
+      tripChannelName: l.notifTripChannelName,
+      tripChannelDesc: l.notifTripChannelDesc,
     );
     ref.read(automationControllerProvider).scheduleSoon();
     _openPayload(await svc.launchPayload());
@@ -72,6 +74,8 @@ class _TabrizMetroAppState extends ConsumerState<TabrizMetroApp> {
       router.go(Routes.home);
     } else if (parts.first == 'trip' && parts.length == 3) {
       router.push(Routes.tripFromTo(from: parts[1], to: parts[2]));
+    } else if (parts.first == 'active') {
+      router.push(Routes.trip);
     }
   }
 

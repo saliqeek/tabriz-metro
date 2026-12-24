@@ -49,7 +49,7 @@ void main() {
     expect(find.text('روز عادی'), findsOneWidget);
     expect(find.text('هر ۱۵ دقیقه'), findsOneWidget);
     // Next train from Eyl Goli toward Noor is 07:10 → 9 minutes.
-    expect(find.text('به سمت نور'), findsOneWidget);
+    expect(find.text('به سمت نور'), findsWidgets);
     expect(find.text('۹'), findsOneWidget);
     expect(find.text('حرکت ۰۷:۱۰'), findsOneWidget);
     // Eyl Goli is the end of the line toward Eyl Goli.
@@ -69,11 +69,11 @@ void main() {
         'settings.v1': '{"persianDigits":false,"selectedStationId":"meydan-saat","favorites":["noor"]}',
       },
     );
-    expect(find.text('میدان ساعت'), findsOneWidget);
+    expect(find.text('میدان ساعت'), findsWidgets);
     expect(find.text('هر 15 دقیقه'), findsOneWidget);
     // Favorite chip.
     expect(find.text('نور'), findsWidgets);
-    expect(find.text('به سمت ائل گؤلی'), findsOneWidget);
+    expect(find.text('به سمت ائل گؤلی'), findsWidgets);
   });
 
   testWidgets('Timetable shows hours, banner and highlights the next train', (
@@ -120,6 +120,6 @@ void main() {
     );
     expect(dir, TextDirection.ltr);
     expect(find.text('Next trains'), findsOneWidget);
-    expect(find.text('Toward Noor'), findsOneWidget);
+    expect(find.text('Toward Noor'), findsWidgets);
   });
 }

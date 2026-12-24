@@ -33,6 +33,10 @@ abstract interface class ReminderTexts {
   String commuteBody(String time, String arrival);
   String destinationTitle(String station);
   String destinationBody(String time);
+  String boardTitle();
+  String boardBody(String station);
+  String arrivalTitle(String station);
+  String arrivalBody(String station, String time);
   String stationName(Station s);
   String clock(DateTime t);
 }
@@ -44,6 +48,9 @@ abstract final class ReminderIds {
   static const commute = 3000;
   static const destination = 4000;
   static const blockSize = 100;
+
+  /// Persistent (ongoing) notification shown while a trip is active.
+  static const ongoing = 500;
 }
 
 const int lastTrainLeadMinutes = 30;
@@ -177,6 +184,44 @@ List<PlannedReminder> planCommute({
           texts.clock(plan.arrival),
         ),
         payload: 'trip:${home.id}:${work.id}',
+      ),
+    );
+  }
+  return out;
+}
+
+/// Alerts for an active trip: boarding (the train is at the origin
+/// station), get ready (stop before the destination) and arrival.
+List<PlannedReminder> planTripAlerts({
+  required TripPlan plan,
+  required ReminderTexts texts,
+  required DateTime now,
+}) {
+  final out = <PlannedReminder>[];
+  if (plan.boardAt.isAfter(now)) {
+    out.add(
+      PlannedReminder(
+        id: ReminderIds.destination + 1,
+        when: plan.boardAt,
+        title: texts.boardTitle(),
+        body: texts.boardBody(texts.stationName(plan.origin)),
+        payload: 'active',
+      ),
+    );
+  }
+  final ready = planDestinationAlert(plan: plan, texts: texts, now: now);
+  if (ready != null) out.add(ready);
+  if (plan.arrival.isAfter(now)) {
+    out.add(
+      PlannedReminder(
+        id: ReminderIds.destination + 2,
+        when: plan.arrival,
+        title: texts.arrivalTitle(texts.stationName(plan.destination)),
+        body: texts.arrivalBody(
+          texts.stationName(plan.destination),
+          texts.clock(plan.arrival),
+        ),
+        payload: 'station:${plan.destination.id}',
       ),
     );
   }

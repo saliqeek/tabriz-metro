@@ -79,7 +79,10 @@ flutter:
     - data/stations-geo.json
     - data/iran-holidays.json
     - data/metro-service-closures.json
-    - assets/logo/logo-red.svg
+    - assets/logo/logo.png
+    - assets/logo/logo-main.png
+    - assets/logo/logo-foreground.png
+    - assets/logo/logo-196.png
     - assets/logo/logo-white.svg
     - assets/logo/logo-navy.svg
     - assets/fonts/vazirmatn/OFL.txt
@@ -101,19 +104,19 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: assets/logo/logo-red-1024.png
+  image_path: assets/logo/logo.png
   min_sdk_android: 21
-  adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: assets/logo/logo-red-1024.png
+  adaptive_icon_background: "#0A1B2B"
+  adaptive_icon_foreground: assets/logo/logo-foreground.png
   remove_alpha_ios: true
   web:
     generate: true
-    image_path: assets/logo/logo-red-1024.png
-    background_color: "#F6F8FC"
-    theme_color: "#1D4ED8"
+    image_path: assets/logo/logo.png
+    background_color: "#0A1B2B"
+    theme_color: "#0B5F66"
   windows:
     generate: true
-    image_path: assets/logo/logo-red-1024.png
+    image_path: assets/logo/logo.png
   macos:
     generate: true
-    image_path: assets/logo/logo-red-1024.png
+    image_path: assets/logo/logo.png

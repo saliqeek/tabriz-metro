@@ -213,10 +213,7 @@ class _TripPlannerScreenState extends ConsumerState<TripPlannerScreen> {
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: () async {
-                final messenger = ScaffoldMessenger.of(context);
-                final ok = await ref
-                    .read(automationControllerProvider)
-                    .startTrip(plan);
+                await ref.read(automationControllerProvider).startTrip(plan);
                 // Bring the active-trip card (top of the list) into view.
                 if (_scroll.hasClients) {
                   _scroll.animateTo(
@@ -225,11 +222,6 @@ class _TripPlannerScreenState extends ConsumerState<TripPlannerScreen> {
                     curve: Curves.easeOutCubic,
                   );
                 }
-                messenger.showSnackBar(
-                  SnackBar(
-                    content: Text(ok ? l.tripStarted : l.notificationsDenied),
-                  ),
-                );
               },
               icon: const Icon(LucideIcons.play, size: 18),
               label: Text(l.startTrip),

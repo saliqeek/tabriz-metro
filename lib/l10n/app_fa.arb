@@ -182,9 +182,21 @@
     }
   },
   "serviceClosedReason": "{name}",
-  "@serviceClosedReason": {"placeholders": {"name": {"type": "String"}}},
+  "@serviceClosedReason": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "nextClosureOn": "تعطیلی بعدی: {date}",
-  "@nextClosureOn": {"placeholders": {"date": {"type": "String"}}},
+  "@nextClosureOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "departure": "حرکت",
   "arrival": "رسیدن",
   "total": "کل سفر",
@@ -456,5 +468,109 @@
   "trainInfoSourceSimulated": "شبیه‌سازی برنامه‌ای بر اساس جدول حرکت",
   "trainInfoFreshness": "محاسبه‌شده برای {time} از جدول زمانی همراه برنامه",
   "trainInfoNoGeometry": "هندسه مسیر در دسترس نیست؛ موقعیت روی نقشه قابل نمایش نیست.",
-  "close": "بستن"
+  "close": "بستن",
+  "simLinesTitle": "قطارها روی خط",
+  "simAtStation": "در ایستگاه {station}",
+  "@simAtStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "simBetween": "بین {from} و {to}",
+  "@simBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "simToYourStation": "{minutes} دقیقه تا ایستگاه شما",
+  "@simToYourStation": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "simAtYourStation": "همین حالا در ایستگاه شما",
+  "simNoTrainsNow": "فعلاً قطاری نیست",
+  "simProgressPercent": "{percent}٪ مسیر",
+  "nextBadge": "بعدی",
+  "noDirectionService": "از این ایستگاه در این جهت قطاری حرکت نمی‌کند.",
+  "tripStartedTitle": "سفر شروع شد",
+  "tripStartedBody": "اعلان سفر فعال شد؛ وضعیت قطار را در نوار اعلان می‌بینید.",
+  "notifBoardTitle": "قطار رسید",
+  "notifBoardBody": "قطار به ایستگاه {station} رسید؛ سوار شوید.",
+  "@notifBoardBody": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "notifArriveTitle": "به مقصد رسیدید",
+  "@notifArriveTitle": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "notifArriveBody": "ایستگاه {station} — {time}",
+  "@notifArriveBody": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripChannelName": "سفر فعال",
+  "notifTripChannelDesc": "وضعیت زنده سفر در نوار اعلان",
+  "notifTripTitle": "سفر فعال · مترو تبریز",
+  "notifTripWalk": "پیاده‌روی تا {station} · {minutes} دقیقه",
+  "@notifTripWalk": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripWait": "در انتظار قطار · حرکت {time}",
+  "@notifTripWait": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripRide": "در مسیر تا {station} · {minutes} دقیقه مانده",
+  "@notifTripRide": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripArrived": "به {station} رسیدید",
+  "@notifTripArrived": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  }
 }

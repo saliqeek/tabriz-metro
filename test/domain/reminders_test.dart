@@ -19,6 +19,14 @@ class _Texts implements ReminderTexts {
   @override
   String destinationTitle(String station) => 'next $station';
   @override
+  String boardTitle() => 'board';
+  @override
+  String boardBody(String station) => 'at $station';
+  @override
+  String arrivalTitle(String station) => 'arrived';
+  @override
+  String arrivalBody(String station, String time) => '$station $time';
+  @override
   String lastTrainBody(String station, String times) => '$station: $times';
   @override
   String lastTrainTitle() => 'last';

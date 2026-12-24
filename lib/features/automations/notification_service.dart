@@ -14,6 +14,8 @@ class NotificationService {
   bool _ready = false;
   String _channelName = 'Trip reminders';
   String _channelDesc = '';
+  String _tripChannelName = 'Active trip';
+  String _tripChannelDesc = '';
 
   /// Called with the payload when the user taps a notification.
   void Function(String? payload)? onTap;
@@ -25,9 +27,16 @@ class NotificationService {
           defaultTargetPlatform == TargetPlatform.macOS ||
           defaultTargetPlatform == TargetPlatform.linux);
 
-  Future<void> init({String? channelName, String? channelDesc}) async {
+  Future<void> init({
+    String? channelName,
+    String? channelDesc,
+    String? tripChannelName,
+    String? tripChannelDesc,
+  }) async {
     if (channelName != null) _channelName = channelName;
     if (channelDesc != null) _channelDesc = channelDesc;
+    if (tripChannelName != null) _tripChannelName = tripChannelName;
+    if (tripChannelDesc != null) _tripChannelDesc = tripChannelDesc;
     if (_ready || !supported) return;
     try {
       tzdata.initializeTimeZones();
@@ -127,6 +136,64 @@ class NotificationService {
       );
     } on Object catch (e) {
       debugPrint('Failed to schedule ${r.id}: $e');
+    }
+  }
+
+  /// Persistent progress notification shown in the notification bar while a
+  /// trip is active (like a navigation banner). Silent and updated in place.
+  Future<void> showOngoing({
+    required String title,
+    required String body,
+    required int progress,
+    String? payload,
+  }) async {
+    if (!_ready) return;
+    try {
+      await _plugin.show(
+        id: ReminderIds.ongoing,
+        title: title,
+        body: body,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            'trip_active',
+            _tripChannelName,
+            channelDescription: _tripChannelDesc,
+            importance: Importance.low,
+            priority: Priority.low,
+            ongoing: true,
+            autoCancel: false,
+            onlyAlertOnce: true,
+            silent: true,
+            showProgress: true,
+            maxProgress: 1000,
+            progress: progress.clamp(0, 1000),
+            category: AndroidNotificationCategory.navigation,
+          ),
+          iOS: const DarwinNotificationDetails(
+            presentAlert: false,
+            presentBadge: false,
+            presentSound: false,
+          ),
+          macOS: const DarwinNotificationDetails(
+            presentAlert: false,
+            presentBadge: false,
+            presentSound: false,
+          ),
+        ),
+        payload: payload,
+      );
+    } on Object {
+      // ignore
+    }
+  }
+
+  /// Cancels the persistent trip notification.
+  Future<void> cancelOngoing() async {
+    if (!_ready) return;
+    try {
+      await _plugin.cancel(id: ReminderIds.ongoing);
+    } on Object {
+      // ignore
     }
   }
 
