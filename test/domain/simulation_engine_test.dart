@@ -30,9 +30,6 @@ void main() {
     sim = SimulationEngine(schedule, geometry: geometry);
   });
 
-  // 2026-10-24 is a Saturday (weekday schedule).
-  final saturday = DateTime(2026, 10, 24);
-
   group('data validation', () {
     test('18 stations with unique ids in timetable and geo data', () {
       expect(tt.stationCount, 18);
