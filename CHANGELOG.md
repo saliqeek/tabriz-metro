@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-24
+
+### Added
+
+- Android 16 “Live Updates” trip notification: progress bar with walk, wait and
+  ride segments, station points and a short status text on the lock screen and
+  in the status bar. Older Android versions keep the simple ongoing notification.
+- Cafe Bazaar in-app update card (BazaarUpdater SDK): version state, open the
+  Bazaar update page, install a downloaded update, and an auto-update switch
+  that opens Bazaar’s own request screen.
+- Bazaar rating and review entry points from the About screen. When Bazaar is
+  not installed, the buttons open the Bazaar web page.
+- Store files for Cafe Bazaar in `docs/store-files/`: 512×512 icon, nine
+  Persian screenshots and the listing texts with manual Pishkhan steps.
+
+### Changed
+
+- Release signing moved to `android/upload-keystore.jks` with
+  `android/key.properties`; `docs/15-SIGNING.md` and
+  `docs/18-SECURITY-PRIVACY.md` now cover the new key, the Bazaar SDK and the
+  Bazaar intents.
+- Version bumped to `1.1.2+4`.
+
 ## [1.0.0] - 2026-10-24
 
 ### Added

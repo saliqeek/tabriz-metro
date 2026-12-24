@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/providers.dart';
 import '../../app/settings.dart';
+import '../../core/bazaar/bazaar_bridge.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/links.dart';
@@ -12,6 +13,7 @@ import '../../core/utils/time_format.dart';
 import '../../core/widgets/common.dart';
 import '../../data/repositories/update_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'bazaar_update_controller.dart';
 import 'update_controller.dart';
 
 class UpdateScreen extends ConsumerStatefulWidget {
@@ -118,6 +120,8 @@ class _UpdateScreenState extends ConsumerState<UpdateScreen> {
             _ => const SizedBox.shrink(),
           },
           const SizedBox(height: 16),
+          const _BazaarCard(),
+          const SizedBox(height: 8),
           if (canSelfInstall)
             SwitchListTile(
               value: settings.wifiOnly,
@@ -244,6 +248,94 @@ class _ReleaseDetails extends ConsumerWidget {
                 ),
         ),
       ],
+    );
+  }
+}
+
+/// In-app update through Cafe Bazaar (BazaarUpdater SDK).
+class _BazaarCard extends ConsumerWidget {
+  const _BazaarCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+    final version = ref.watch(bazaarVersionProvider).value;
+    final auto = ref.watch(bazaarAutoUpdateProvider).value;
+
+    final (icon, text) = switch (version) {
+      BazaarNewVersion.available => (
+        LucideIcons.arrowDownToLine,
+        l.bazaarUpdateAvailable,
+      ),
+      BazaarNewVersion.downloaded => (
+        LucideIcons.packageCheck,
+        l.bazaarUpdateDownloaded,
+      ),
+      BazaarNewVersion.none => (LucideIcons.shieldCheck, l.bazaarUpToDate),
+      _ => (LucideIcons.circleHelp, l.bazaarUpdateUnknown),
+    };
+
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          ListTile(
+            leading: Icon(icon, color: t.primary),
+            title: Text(
+              l.bazaarUpdate,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Text(text),
+          ),
+          if (version == BazaarNewVersion.downloaded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: () async {
+                    final ok = await BazaarBridge.installDownloadedUpdate();
+                    if (!ok && context.mounted) {
+                      await BazaarBridge.updateApplication();
+                    }
+                    ref.invalidate(bazaarVersionProvider);
+                  },
+                  icon: const Icon(LucideIcons.download, size: 18),
+                  label: Text(l.bazaarInstallUpdate),
+                ),
+              ),
+            )
+          else if (version == BazaarNewVersion.available)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: BazaarBridge.updateApplication,
+                  icon: const Icon(LucideIcons.externalLink, size: 18),
+                  label: Text(l.bazaarOpenUpdate),
+                ),
+              ),
+            ),
+          if (BazaarBridge.isSupported) ...[
+            const Divider(height: 1),
+            ListTile(
+              leading: const Icon(LucideIcons.refreshCw),
+              title: Text(l.bazaarAutoUpdate),
+              subtitle: Text(switch (auto) {
+                BazaarAutoUpdate.enabled => l.bazaarAutoUpdateOn,
+                BazaarAutoUpdate.disabled => l.bazaarAutoUpdateOff,
+                _ => l.bazaarAutoUpdateUnsupported,
+              }),
+              enabled: auto == BazaarAutoUpdate.disabled,
+              onTap: auto == BazaarAutoUpdate.disabled
+                  ? BazaarBridge.enableAutoUpdate
+                  : null,
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

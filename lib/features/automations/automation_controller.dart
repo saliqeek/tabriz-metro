@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../app/settings.dart';
+import '../../core/notifications/live_trip_bridge.dart';
 import '../../core/utils/format.dart';
 import '../../core/utils/time_format.dart';
 import '../../data/models/models.dart';
@@ -166,6 +167,7 @@ class AutomationController {
     _tripTimer?.cancel();
     _tripTimer = null;
     await svc.cancelOngoing();
+    await LiveTripBridge.cancel();
     await svc.cancelBlock(ReminderIds.destination);
     ref.read(activeTripProvider.notifier).clear();
   }
@@ -182,6 +184,7 @@ class AutomationController {
     _tripTimer?.cancel();
     _tripTimer = null;
     ref.read(notificationServiceProvider).cancelOngoing().ignore();
+    LiveTripBridge.cancel().ignore();
   }
 
   /// Updates the persistent trip notification with the current phase, next
@@ -230,6 +233,76 @@ class AutomationController {
       body: body,
       progress: progress,
       payload: 'active',
+    );
+    await _showLiveUpdate(plan, l, fmt, fa: fa, now: now, body: body);
+  }
+
+  /// Android 16+ live update: progress bar with walk, wait and ride segments,
+  /// station points and a short critical text for the lock screen.
+  Future<void> _showLiveUpdate(
+    TripPlan plan,
+    AppLocalizations l,
+    Fmt fmt, {
+    required bool fa,
+    required DateTime now,
+    required String body,
+  }) async {
+    if (!await LiveTripBridge.isSupported()) return;
+    final totalMs = plan.arrival.difference(plan.startAt).inMilliseconds;
+    if (totalMs <= 0) return;
+    final elapsed = now
+        .difference(plan.startAt)
+        .inMilliseconds
+        .clamp(0, totalMs);
+    final barMax = 10000;
+    int pos(DateTime t) =>
+        (t.difference(plan.startAt).inMilliseconds.clamp(0, totalMs) *
+                barMax /
+                totalMs)
+            .round();
+    int length(DateTime a, DateTime b) {
+      final ms = b.difference(a).inMilliseconds.clamp(0, totalMs);
+      return (ms * barMax / totalMs).round();
+    }
+
+    const walkColor = 0xFF94A3B8;
+    const waitColor = 0xFFF59E0B;
+    const rideColor = 0xFF0B5F66;
+    final segments = <List<int>>[];
+    if (length(plan.startAt, plan.arriveAtOrigin) > 0) {
+      segments.add([length(plan.startAt, plan.arriveAtOrigin), walkColor]);
+    }
+    if (length(plan.arriveAtOrigin, plan.boardAt) > 0) {
+      segments.add([length(plan.arriveAtOrigin, plan.boardAt), waitColor]);
+    }
+    segments.add([length(plan.boardAt, plan.arrival), rideColor]);
+
+    final points = <List<int>>[
+      [pos(plan.arriveAtOrigin), walkColor],
+      for (final stop in plan.stops.where((s) => s.time.isAfter(plan.boardAt)))
+        [pos(stop.time), rideColor],
+    ];
+
+    final remaining = plan.arrival.difference(now);
+    final mins = (remaining.inSeconds / 60).ceil().clamp(0, 999);
+    final shortText = now.isBefore(plan.arrival)
+        ? '${fmt.digits(mins)} ${l.minutesUnit}'
+        : l.arrivedAtDestination;
+
+    await LiveTripBridge.show(
+      LiveTripUpdate(
+        channelName: l.notifTripChannelName,
+        channelDescription: l.notifTripChannelDesc,
+        title:
+            '${plan.origin.name(persian: fa)} ← ${plan.destination.name(persian: fa)}',
+        text: body,
+        shortText: shortText,
+        progress: (elapsed * barMax / totalMs).round(),
+        progressMax: barMax,
+        color: rideColor,
+        segments: segments,
+        points: points.take(4).toList(),
+      ),
     );
   }
 

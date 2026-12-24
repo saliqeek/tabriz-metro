@@ -379,5 +379,17 @@
   "ratingLater": "Later",
   "ratingNever": "Don't ask again",
   "rateInBazaar": "Rate and review in Bazaar",
+  "writeReview": "Write a review in Bazaar",
+  "bazaarUpdate": "Update from Bazaar",
+  "bazaarUpdateAvailable": "A new version is available in Bazaar",
+  "bazaarUpdateDownloaded": "Bazaar downloaded the update; finish the install",
+  "bazaarUpToDate": "Your version is up to date in Bazaar",
+  "bazaarUpdateUnknown": "Bazaar update status is unknown. Is Bazaar installed?",
+  "bazaarOpenUpdate": "Update in Bazaar",
+  "bazaarInstallUpdate": "Install update",
+  "bazaarAutoUpdate": "Bazaar auto update",
+  "bazaarAutoUpdateOn": "On",
+  "bazaarAutoUpdateOff": "Off; tap to turn on",
+  "bazaarAutoUpdateUnsupported": "This Bazaar version does not support it (version 26.2.0 or newer is needed)",
   "onBoardTrain": "On the train"
 }

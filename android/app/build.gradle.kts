@@ -64,6 +64,8 @@ android {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    // Cafe Bazaar in-app updater (jitpack.io).
+    implementation("com.github.cafebazaar:bazaarUpdater:1.2.1")
 }
 
 kotlin {

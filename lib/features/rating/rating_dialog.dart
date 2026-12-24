@@ -111,7 +111,7 @@ class _RatingDialogState extends ConsumerState<RatingDialog> {
                 onPressed: () {
                   notifier.ratingFinished();
                   Navigator.of(context).pop();
-                  openBazaarRating();
+                  openBazaarReview();
                 },
                 icon: const Icon(LucideIcons.store, size: 18),
                 label: Text(l.ratingRateNow),

@@ -9,6 +9,8 @@ allprojects {
         maven { url = uri("https://maven.aliyun.com/repository/public") }
         google()
         mavenCentral()
+        // BazaarUpdater (in-app update through Cafe Bazaar).
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

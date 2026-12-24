@@ -580,5 +580,17 @@
   "ratingLater": "بعداً",
   "ratingNever": "دیگر نپرس",
   "rateInBazaar": "امتیاز و نظر در بازار",
+  "writeReview": "ثبت نظر در بازار",
+  "bazaarUpdate": "به‌روزرسانی از بازار",
+  "bazaarUpdateAvailable": "نسخه جدید در بازار موجود است",
+  "bazaarUpdateDownloaded": "بازار به‌روزرسانی را دانلود کرده؛ نصب را کامل کنید",
+  "bazaarUpToDate": "نسخه شما در بازار به‌روز است",
+  "bazaarUpdateUnknown": "وضعیت به‌روزرسانی از بازار معلوم نیست. بازار نصب است؟",
+  "bazaarOpenUpdate": "به‌روزرسانی در بازار",
+  "bazaarInstallUpdate": "نصب به‌روزرسانی",
+  "bazaarAutoUpdate": "به‌روزرسانی خودکار بازار",
+  "bazaarAutoUpdateOn": "روشن است",
+  "bazaarAutoUpdateOff": "خاموش است؛ برای روشن کردن بزنید",
+  "bazaarAutoUpdateUnsupported": "این نسخه بازار پشتیبانی نمی‌کند (نسخه ۲۶.۲.۰ یا بالاتر لازم است)",
   "onBoardTrain": "در حال سفر با قطار"
 }
