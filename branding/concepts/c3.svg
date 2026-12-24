@@ -1,0 +1,56 @@
+<svg width="1024" height="1024" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <title>مترو تبریز — نمونه ۳: دو نشان</title>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3340"/><stop offset="1" stop-color="#07131F"/></linearGradient>
+    <linearGradient id="tile3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FEDE6"/><stop offset="1" stop-color="#17808F"/></linearGradient>
+    <linearGradient id="stone3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D3C0A6"/><stop offset="1" stop-color="#A48C71"/></linearGradient>
+    <linearGradient id="roof3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7391"/><stop offset="1" stop-color="#1D4257"/></linearGradient>
+    <radialGradient id="glow3" cx="0.5" cy="0.6" r="0.6"><stop offset="0" stop-color="#1D5F75"/><stop offset="1" stop-color="#07131F"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg3)"/>
+  <circle cx="256" cy="262" r="178" fill="url(#glow3)"/>
+
+  <!-- Blue Mosque large, left -->
+  <path d="M54 320 C54 284 70 262 92 246 C104 236 108 220 112 198 C116 220 120 236 132 246 C154 262 170 284 170 320 Z" fill="url(#tile3)"/>
+  <g stroke="#0E5F70" stroke-width="2" opacity="0.5" fill="none">
+    <path d="M112 198 V320 M88 320 C88 280 104 258 112 230 M136 320 C136 280 120 258 112 230"/>
+    <path d="M64 300 Q112 284 160 300 M74 278 Q112 266 150 278"/>
+  </g>
+  <path d="M112 198 V180" stroke="#FFB648" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="112" cy="176" r="5" fill="#FFB648"/>
+  <rect x="80" y="320" width="64" height="24" fill="#155B6E"/>
+  <rect x="36" y="344" width="152" height="106" fill="#7A4136"/>
+  <g stroke="#5E3027" stroke-width="1.5" opacity="0.7"><path d="M36 356 H188 M36 368 H188 M36 380 H188 M36 392 H188 M36 404 H188 M36 416 H188 M36 428 H188 M36 440 H188"/></g>
+  <path d="M84 450 V396 C84 376 94 362 112 342 C130 362 140 376 140 396 V450 Z" fill="#07131F" stroke="#36D6D0" stroke-width="7"/>
+  <path d="M48 414 V390 C48 382 52 376 58 372 C64 376 68 382 68 390 V414 Z" fill="#FFB648" opacity="0.9"/>
+  <path d="M156 414 V390 C156 382 160 376 166 372 C172 376 176 382 176 390 V414 Z" fill="#FFB648" opacity="0.9"/>
+
+  <!-- Clock tower large, right -->
+  <rect x="290" y="436" width="88" height="14" rx="2" fill="#7A4136"/>
+  <rect x="306" y="184" width="56" height="266" fill="url(#stone3)"/>
+  <rect x="348" y="184" width="14" height="266" fill="#000000" opacity="0.12"/>
+  <rect x="298" y="176" width="72" height="10" rx="2" fill="#36D6D0"/>
+  <path d="M304 176 C304 150 322 142 328 120 L334 104 L340 120 C346 142 364 150 364 176 Z" fill="url(#roof3)"/>
+  <path d="M334 104 V86" stroke="#36D6D0" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="334" cy="82" r="5" fill="#36D6D0"/>
+  <circle cx="334" cy="222" r="24" fill="#F4F7FA" stroke="#FFB648" stroke-width="5"/>
+  <path d="M334 222 V206 M334 222 L347 230" stroke="#07131F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M320 330 V290 C320 280 325 274 334 266 C343 274 348 280 348 290 V330 Z" fill="#07131F"/>
+  <path d="M320 420 V382 C320 372 325 366 334 358 C343 366 348 372 348 382 V420 Z" fill="#FFB648" opacity="0.9"/>
+
+  <!-- Tunnel mouth and metro front at center -->
+  <path d="M182 452 V396 C182 370 214 352 256 324 C298 352 330 370 330 396 V452 Z" fill="#060F18"/>
+  <path d="M182 452 V396 C182 370 214 352 256 324 C298 352 330 370 330 396 V452" fill="none" stroke="#1D5F75" stroke-width="16" stroke-linecap="round"/>
+  <path d="M182 452 V396 C182 370 214 352 256 324 C298 352 330 370 330 396 V452" fill="none" stroke="#36D6D0" stroke-width="4" opacity="0.5"/>
+  <rect x="212" y="362" width="88" height="92" rx="18" fill="#E8F1F5"/>
+  <rect x="224" y="374" width="64" height="34" rx="9" fill="#0B2430"/>
+  <circle cx="226" cy="432" r="6" fill="#FFB648"/>
+  <circle cx="286" cy="432" r="6" fill="#FFB648"/>
+  <rect x="212" y="440" width="88" height="8" fill="#36D6D0"/>
+
+  <!-- Rail and stations -->
+  <rect x="40" y="464" width="432" height="8" rx="4" fill="#FFB648"/>
+  <circle cx="112" cy="468" r="7" fill="#07131F" stroke="#FFB648" stroke-width="5"/>
+  <circle cx="256" cy="468" r="7" fill="#07131F" stroke="#FFB648" stroke-width="5"/>
+  <circle cx="400" cy="468" r="7" fill="#07131F" stroke="#FFB648" stroke-width="5"/>
+</svg>

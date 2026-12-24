@@ -1,0 +1,60 @@
+<svg width="1024" height="1024" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <title>مترو تبریز — نمونه ۱: قاب تونل</title>
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3340"/><stop offset="1" stop-color="#07131F"/></linearGradient>
+    <linearGradient id="tile1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FEDE6"/><stop offset="1" stop-color="#17808F"/></linearGradient>
+    <linearGradient id="stone1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D3C0A6"/><stop offset="1" stop-color="#A48C71"/></linearGradient>
+    <linearGradient id="roof1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7391"/><stop offset="1" stop-color="#1D4257"/></linearGradient>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2A3A"/><stop offset="1" stop-color="#123F55"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg1)"/>
+  <!-- sky -->
+  <path d="M96 460 V276 C96 200 168 162 256 104 C344 162 416 200 416 276 V460 Z" fill="url(#sky1)"/>
+  <g fill="#F4F7FA" opacity="0.7"><circle cx="150" cy="176" r="2"/><circle cx="310" cy="150" r="2"/><circle cx="240" cy="140" r="1.6"/><circle cx="360" cy="210" r="1.6"/><circle cx="128" cy="232" r="1.6"/></g>
+
+  <!-- Blue Mosque (left) -->
+  <path d="M110 286 C110 250 126 228 148 212 C160 202 164 186 168 164 C172 186 176 202 188 212 C210 228 226 250 226 286 Z" fill="url(#tile1)"/>
+  <g stroke="#0E5F70" stroke-width="2" opacity="0.5" fill="none">
+    <path d="M168 164 V286 M144 286 C144 246 160 224 168 196 M192 286 C192 246 176 224 168 196"/>
+    <path d="M120 266 Q168 250 216 266 M130 244 Q168 232 206 244"/>
+  </g>
+  <path d="M168 164 V146" stroke="#FFB648" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="168" cy="142" r="5" fill="#FFB648"/>
+  <rect x="136" y="286" width="64" height="24" fill="#155B6E"/>
+  <g fill="#FFB648" opacity="0.85"><path d="M146 306 V298 C146 294 148 292 151 290 C154 292 156 294 156 298 V306 Z"/><path d="M164 306 V298 C164 294 166 292 169 290 C172 292 174 294 174 298 V306 Z"/><path d="M182 306 V298 C182 294 184 292 187 290 C190 292 192 294 192 298 V306 Z"/></g>
+  <rect x="96" y="310" width="144" height="90" fill="#7A4136"/>
+  <g stroke="#5E3027" stroke-width="1.5" opacity="0.7"><path d="M96 322 H240 M96 334 H240 M96 346 H240 M96 358 H240 M96 370 H240 M96 382 H240 M96 394 H240"/></g>
+  <path d="M144 400 V356 C144 336 154 324 168 308 C182 324 192 336 192 356 V400 Z" fill="#07131F" stroke="#36D6D0" stroke-width="7"/>
+  <path d="M112 386 V360 C112 350 118 344 126 338 C134 344 140 350 140 360 V386 Z" fill="#FFB648" opacity="0.9"/>
+  <path d="M196 386 V360 C196 350 202 344 210 338 C218 344 224 350 224 360 V386 Z" fill="#FFB648" opacity="0.9"/>
+
+  <!-- Tabriz clock tower (right) -->
+  <rect x="316" y="388" width="88" height="12" rx="2" fill="#7A4136"/>
+  <rect x="332" y="204" width="56" height="184" fill="url(#stone1)"/>
+  <rect x="374" y="204" width="14" height="184" fill="#000000" opacity="0.12"/>
+  <rect x="324" y="196" width="72" height="10" rx="2" fill="#36D6D0"/>
+  <path d="M330 196 C330 170 348 162 354 140 L360 124 L366 140 C372 162 390 170 390 196 Z" fill="url(#roof1)"/>
+  <path d="M360 124 V108" stroke="#36D6D0" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="360" cy="104" r="5" fill="#36D6D0"/>
+  <circle cx="360" cy="240" r="20" fill="#F4F7FA" stroke="#FFB648" stroke-width="4"/>
+  <path d="M360 240 V227 M360 240 L371 247" stroke="#07131F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M346 322 V288 C346 278 351 272 360 264 C369 272 374 278 374 288 V322 Z" fill="#07131F"/>
+  <path d="M346 384 V356 C346 346 351 340 360 332 C369 340 374 346 374 356 V384 Z" fill="#FFB648" opacity="0.9"/>
+
+  <!-- Tunnel arch ring -->
+  <path d="M96 460 V276 C96 200 168 162 256 104 C344 162 416 200 416 276 V460" fill="none" stroke="#1D5F75" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Metro train, side view -->
+  <rect x="40" y="404" width="432" height="50" rx="14" fill="#E8F1F5"/>
+  <rect x="40" y="422" width="432" height="9" fill="#36D6D0"/>
+  <rect x="40" y="446" width="432" height="8" rx="4" fill="#FFB648"/>
+  <g fill="#123C50"><rect x="62" y="409" width="42" height="14" rx="5"/><rect x="112" y="409" width="42" height="14" rx="5"/><rect x="286" y="409" width="42" height="14" rx="5"/><rect x="418" y="409" width="42" height="14" rx="5"/></g>
+  <g fill="#C9D8E0"><rect x="170" y="406" width="38" height="36" rx="6"/><rect x="224" y="406" width="38" height="36" rx="6"/><rect x="344" y="406" width="38" height="36" rx="6"/></g>
+  <circle cx="58" cy="434" r="5" fill="#FFB648"/>
+
+  <!-- Rail and stations -->
+  <rect x="24" y="458" width="464" height="8" rx="4" fill="#FFB648"/>
+  <circle cx="112" cy="462" r="7" fill="#07131F" stroke="#FFB648" stroke-width="5"/>
+  <circle cx="256" cy="462" r="7" fill="#07131F" stroke="#FFB648" stroke-width="5"/>
+  <circle cx="400" cy="462" r="7" fill="#07131F" stroke="#FFB648" stroke-width="5"/>
+</svg>
