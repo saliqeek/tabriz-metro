@@ -223,10 +223,7 @@ class AutomationController {
         }
       }
       final left = plan.arrival.difference(now).inMinutes;
-      body = l.notifTripRide(
-        nextName,
-        fmt.digits(left < 1 ? 1 : left),
-      );
+      body = l.notifTripRide(nextName, fmt.digits(left < 1 ? 1 : left));
     }
     await svc.showOngoing(
       title: l.notifTripTitle,

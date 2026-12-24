@@ -272,11 +272,13 @@ class _SimulationHomePreviewState extends ConsumerState<SimulationHomePreview> {
   }
 
   Widget _trainMarker(AppTokens t, SimulatedTrain train) {
-    final idx = train.fromIndex +
+    final idx =
+        train.fromIndex +
         (train.toIndex - train.fromIndex) * train.progress.clamp(0.0, 1.0);
     final x = _padX + _itemW / 2 + idx * _itemW;
-    final color =
-        train.direction == Direction.towardNoor ? t.primary : t.warning;
+    final color = train.direction == Direction.towardNoor
+        ? t.primary
+        : t.warning;
     final ink = color.computeLuminance() > 0.55 ? Colors.black87 : Colors.white;
     return Positioned(
       left: x - 11,

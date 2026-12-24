@@ -440,9 +440,7 @@ class _HeroCard extends StatelessWidget {
                 if (d != Direction.values.first) const SizedBox(width: 8),
                 Expanded(
                   child: _DirectionButton(
-                    label: l.towardStation(
-                      tt.terminalOf(d).name(persian: fa),
-                    ),
+                    label: l.towardStation(tt.terminalOf(d).name(persian: fa)),
                     icon: d == Direction.towardNoor
                         ? LucideIcons.arrowUp
                         : LucideIcons.arrowDown,
@@ -577,9 +575,7 @@ class _DirectionButton extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           decoration: BoxDecoration(
-            color: selected
-                ? ink.withValues(alpha: 0.2)
-                : Colors.transparent,
+            color: selected ? ink.withValues(alpha: 0.2) : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: ink.withValues(alpha: selected ? 0.85 : 0.25),
@@ -629,10 +625,7 @@ class _StatLine extends StatelessWidget {
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -657,9 +650,17 @@ class _TimeChip extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 68, minHeight: 40),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: isNext ? t.primary : isPast ? t.surface2 : t.surface,
+        color: isNext
+            ? t.primary
+            : isPast
+            ? t.surface2
+            : t.surface,
         border: Border.all(
-          color: isNext ? t.primary : isPast ? t.surface2 : t.border,
+          color: isNext
+              ? t.primary
+              : isPast
+              ? t.surface2
+              : t.border,
         ),
         borderRadius: BorderRadius.circular(14),
         boxShadow: isNext ? softShadow(context) : null,
@@ -672,7 +673,11 @@ class _TimeChip extends StatelessWidget {
             label,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: isNext ? t.onPrimary : isPast ? t.fgMuted : t.fg,
+              color: isNext
+                  ? t.onPrimary
+                  : isPast
+                  ? t.fgMuted
+                  : t.fg,
               fontWeight: isNext ? FontWeight.w800 : FontWeight.w600,
               fontSize: 14,
               decoration: isPast ? TextDecoration.lineThrough : null,
