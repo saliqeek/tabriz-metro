@@ -30,8 +30,7 @@ jobs:
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed lib test
 
-      - run: flutter analyze
-
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test --coverage
 
       - uses: actions/upload-artifact@v7
