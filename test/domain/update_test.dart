@@ -15,7 +15,7 @@ Map<String, dynamic> _release(
   'body': '## Changes',
   'prerelease': prerelease,
   'draft': draft,
-  'html_url': 'https://github.com/tsshack/tabriz-metro/releases/tag/$tag',
+  'html_url': 'https://github.com/saliqeek/tabriz-metro/releases/tag/$tag',
   'published_at': '2026-10-01T10:00:00Z',
   'assets': [
     for (final a in assets)

@@ -9,8 +9,8 @@ experience level.
 
 ## Reporting
 
-Report unacceptable behavior privately to the maintainer, Ehsan Fazli, via
-<https://ehsanfazli.ir> or a GitHub direct message to [@TssHack](https://github.com/tsshack).
+Report unacceptable behavior privately to the maintainer, Salar, via
+<mailto:dev.cfg.ir@gmail.com>.
 All reports will be handled confidentially. Maintainers may remove, edit or
 reject contributions and temporarily or permanently ban contributors who
 violate this code.

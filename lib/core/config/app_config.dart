@@ -1,6 +1,6 @@
 /// Project-wide constants. The GitHub repository is configured only here.
 abstract final class AppConfig {
-  static const repoOwner = 'tsshack';
+  static const repoOwner = 'saliqeek';
   static const repoName = 'tabriz-metro';
 
   static const repoUrl = 'https://github.com/$repoOwner/$repoName';
@@ -9,12 +9,10 @@ abstract final class AppConfig {
   static const releasesApi =
       'https://api.github.com/repos/$repoOwner/$repoName/releases';
 
-  static const developerHandle = '@TssHack';
-  static const developerWebsite = 'https://ehsanfazli.ir';
-  static const developerGithub = 'https://github.com/tsshack';
+  static const developerEmail = 'dev.cfg.ir@gmail.com';
 
   /// User agent for OSM tiles and the GitHub API.
-  static const userAgentPackage = 'ir.ehsanfazli.tabriz_metro';
+  static const userAgentPackage = 'ir.irdev.tabriz_metro';
 
   /// CARTO basemaps (OpenStreetMap data); `{r}` becomes `@2x` on retina.
   static const cartoLightTileUrl =

@@ -87,6 +87,7 @@ class _TimetableScreenState extends ConsumerState<TimetableScreen> {
       now,
       type: type,
     );
+    final closed = engine.isClosed(now);
     final isToday = type == todayType;
     final nowMinute = DateTime(
       now.year,
@@ -210,6 +211,16 @@ class _TimetableScreenState extends ConsumerState<TimetableScreen> {
             }),
           ),
           const SizedBox(height: 14),
+          if (closed) ...[
+            InfoBanner(
+              warning: true,
+              icon: LucideIcons.circleAlert,
+              child: Text(
+                '${l.serviceClosedToday} — ${engine.closureOn(now)?.name(persian: fa) ?? ''}',
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           InfoBanner(
             icon: LucideIcons.info,
             child: Wrap(

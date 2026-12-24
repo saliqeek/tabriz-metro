@@ -105,6 +105,14 @@ class _SchematicViewState extends ConsumerState<SchematicView> {
         24,
       ),
       children: [
+        if (engine.isClosed(now)) ...[
+          InfoBanner(
+            warning: true,
+            icon: LucideIcons.circleAlert,
+            child: Text(l.serviceClosedToday),
+          ),
+          const SizedBox(height: 12),
+        ],
         _DirectionHeader(
           key: _headerKey,
           from: tt.stations[order.first].name(persian: fa),
@@ -169,9 +177,8 @@ class _SchematicViewState extends ConsumerState<SchematicView> {
                   child: ValueListenableBuilder<SimulationSnapshot>(
                     valueListenable: controller.snapshot,
                     builder: (context, snap, _) {
-                      final trains = sim.directionFilter == null
-                          ? snap.trains
-                          : snap.inDirection(sim.directionFilter!);
+                      // Show trains of both directions on the same rail.
+                      final trains = snap.trains;
                       return Stack(
                         children: [
                           for (final p in trains)
@@ -190,7 +197,7 @@ class _SchematicViewState extends ConsumerState<SchematicView> {
                                   15,
                               child: GestureDetector(
                                 onTap: () => showTrainInfoSheet(context, p.id),
-                                child: const _TrainChip(),
+                                child: _TrainChip(direction: p.direction),
                               ),
                             ),
                         ],
@@ -340,20 +347,23 @@ class _DirectionHeader extends StatelessWidget {
 }
 
 class _TrainChip extends StatelessWidget {
-  const _TrainChip();
+  const _TrainChip({this.direction});
+
+  final Direction? direction;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final color = direction == Direction.towardEylGoli ? t.warning : t.primary;
     return Container(
       width: 30,
       height: 30,
       decoration: BoxDecoration(
-        color: t.primary,
+        color: color,
         shape: BoxShape.circle,
         border: Border.all(color: t.surface, width: 3),
         boxShadow: [
-          BoxShadow(color: t.primary.withValues(alpha: 0.45), blurRadius: 10),
+          BoxShadow(color: color.withValues(alpha: 0.45), blurRadius: 10),
         ],
       ),
       child: Icon(LucideIcons.trainFront, size: 14, color: t.onPrimary),

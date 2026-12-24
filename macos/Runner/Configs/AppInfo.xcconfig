@@ -8,7 +8,7 @@
 PRODUCT_NAME = tabriz_metro
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = ir.ehsanfazli.tabrizMetro
+PRODUCT_BUNDLE_IDENTIFIER = ir.irdev.tabrizMetro
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 ir.ehsanfazli. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 ir.irdev. All rights reserved.

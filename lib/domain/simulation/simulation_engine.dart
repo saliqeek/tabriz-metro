@@ -18,6 +18,17 @@ class SimulationEngine {
   /// destination arrival at [time], in both directions.
   SimulationSnapshot snapshotAt(DateTime time) {
     final day = dateOnly(time);
+    if (schedule.isClosed(day)) {
+      return SimulationSnapshot(
+        time: time,
+        scheduleType: schedule.scheduleTypeFor(day),
+        trains: const [],
+        geometryAvailable:
+            geometry != null &&
+            geometry!.stationCount == schedule.timetable.stationCount,
+        generatedAt: DateTime.now(),
+      );
+    }
     final type = schedule.scheduleTypeFor(day);
     final minutes =
         time.hour * 60 +

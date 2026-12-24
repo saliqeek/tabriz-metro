@@ -1,6 +1,7 @@
 import '../../core/utils/time_format.dart';
 import '../../data/models/models.dart';
 import 'holiday_calendar.dart';
+import 'service_closures.dart';
 
 /// A concrete train passing a station on a specific service day.
 class Departure {
@@ -79,10 +80,13 @@ DateTime _truncate(DateTime t) =>
 
 /// Timetable queries. Pure Dart; all times are local wall-clock.
 class ScheduleEngine {
-  ScheduleEngine(this.timetable, this.calendar, {this.override});
+  ScheduleEngine(this.timetable, this.calendar, {this.override, this.closures});
 
   final Timetable timetable;
   final HolidayCalendar calendar;
+
+  /// Full-service closures (days with no trains at all).
+  final ServiceClosures? closures;
 
   /// Forces a schedule type regardless of the date (user setting).
   final ScheduleType? override;
@@ -92,6 +96,15 @@ class ScheduleEngine {
 
   Schedule scheduleFor(DateTime day) => timetable[scheduleTypeFor(day)];
 
+  /// True when the service is fully closed on [day] (no trains at all).
+  bool isClosed(DateTime day) => closures?.isClosed(day) ?? false;
+
+  /// The closure on [day], if any.
+  ServiceClosure? closureOn(DateTime day) => closures?.closureOn(day);
+
+  /// The first full closure at or after [from], if any.
+  ServiceClosure? nextClosure(DateTime from) => closures?.nextClosure(from);
+
   /// All trains at [station] in [direction] on [day], in time order.
   List<Departure> dayDepartures(
     int station,
@@ -99,6 +112,7 @@ class ScheduleEngine {
     DateTime day, {
     ScheduleType? type,
   }) {
+    if (isClosed(day)) return const [];
     if (timetable.isEndOfLine(station, direction)) return const [];
     final service = dateOnly(day);
     final t = type ?? scheduleTypeFor(service);
@@ -127,8 +141,10 @@ class ScheduleEngine {
     final start = _truncate(from);
     var day = dateOnly(from);
     for (var d = 0; d < maxDays; d++) {
-      for (final dep in dayDepartures(station, direction, day)) {
-        if (!dep.time.isBefore(start)) yield dep;
+      if (!isClosed(day)) {
+        for (final dep in dayDepartures(station, direction, day)) {
+          if (!dep.time.isBefore(start)) yield dep;
+        }
       }
       day = DateTime(day.year, day.month, day.day + 1);
     }
@@ -179,6 +195,7 @@ class ScheduleEngine {
   /// purely from the timetable.
   List<TrainPosition> trainPositions(Direction direction, DateTime now) {
     final day = dateOnly(now);
+    if (isClosed(day)) return const [];
     final schedule = scheduleFor(day);
     final nowMin =
         now.difference(day).inSeconds / 60.0; // fractional minutes of day

@@ -7,14 +7,20 @@ import '../core/utils/time_format.dart';
 import '../data/models/models.dart';
 import '../domain/schedule/holiday_calendar.dart';
 import '../domain/schedule/schedule_engine.dart';
+import '../domain/schedule/service_closures.dart';
 import 'settings.dart';
 
 /// Bundled data loaded once at startup.
 class AppData {
-  const AppData({required this.timetable, required this.holidays});
+  const AppData({
+    required this.timetable,
+    required this.holidays,
+    this.closures = const ServiceClosures.none(),
+  });
 
   final Timetable timetable;
   final HolidayCalendar holidays;
+  final ServiceClosures closures;
 }
 
 /// Overridden in `main()` (and in tests) with the loaded data.
@@ -31,7 +37,12 @@ final engineProvider = Provider<ScheduleEngine>((ref) {
   final override = ref.watch(
     settingsProvider.select((s) => s.scheduleOverride),
   );
-  return ScheduleEngine(data.timetable, data.holidays, override: override);
+  return ScheduleEngine(
+    data.timetable,
+    data.holidays,
+    override: override,
+    closures: data.closures,
+  );
 });
 
 /// Ticks at the start of every minute (and every 15 s for live dots).

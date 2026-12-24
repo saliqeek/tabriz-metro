@@ -165,6 +165,26 @@
   },
   "startTrip": "شروع سفر",
   "tripStarted": "هشدار مقصد تنظیم شد",
+  "activeTrip": "سفر فعال",
+  "remainingToDestination": "تا مقصد",
+  "arrivedAtDestination": "به مقصد رسیدید",
+  "cancelTrip": "لغو سفر",
+  "serviceClosedToday": "امروز مترو تعطیل است",
+  "nextClosure": "تعطیلی کامل بعدی: {name} — {date}",
+  "@nextClosure": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceClosedReason": "{name}",
+  "@serviceClosedReason": {"placeholders": {"name": {"type": "String"}}},
+  "nextClosureOn": "تعطیلی بعدی: {date}",
+  "@nextClosureOn": {"placeholders": {"date": {"type": "String"}}},
   "departure": "حرکت",
   "arrival": "رسیدن",
   "total": "کل سفر",
@@ -289,9 +309,8 @@
   "view": "مشاهده",
   "openSource": "متن‌باز · MIT",
   "developer": "توسعه‌دهنده",
-  "developerName": "احسان فضلی",
-  "website": "وب‌سایت",
-  "github": "گیت‌هاب",
+  "developerName": "سالار",
+  "email": "ایمیل",
   "project": "پروژه",
   "sourceCode": "کد منبع",
   "reportIssue": "گزارش مشکل",
@@ -402,7 +421,6 @@
   },
   "swapDirection": "تغییر جهت",
   "serviceEnded": "پایان سرویس امروز",
-  "mapAttributionCarto": "© مشارکت‌کنندگان OpenStreetMap © CARTO",
   "nextTrainLabel": "قطار بعدی",
   "lineOne": "خط ۱",
   "simPositionsNote": "موقعیت شبیه‌سازی‌شده بر اساس جدول حرکت",

@@ -43,7 +43,6 @@ class _CityMapViewState extends ConsumerState<CityMapView>
   late final LocationController _location;
   SimulationController? _sim;
   String? _focusedId;
-  bool _cameraFollowing = false;
   AnimationController? _camera;
 
   @override
@@ -66,14 +65,10 @@ class _CityMapViewState extends ConsumerState<CityMapView>
   void _onSimTick() {
     if (!mounted) return;
     final id = ref.read(simulationControllerProvider).followedTrainId;
-    if (id == null) {
-      _cameraFollowing = false;
-      return;
-    }
+    if (id == null) return;
     final train = _sim?.snapshot.value.byId(id);
     final p = train?.position;
     if (p == null) return;
-    _cameraFollowing = true;
     _camera?.stop();
     _map.move(_ll(p), _map.camera.zoom.clamp(14, 17));
   }
@@ -134,7 +129,6 @@ class _CityMapViewState extends ConsumerState<CityMapView>
   void _focus(Station s) {
     if (!kIsWeb) HapticFeedback.selectionClick().ignore();
     setState(() => _focusedId = s.id);
-    _cameraFollowing = false;
     _animateTo(_ll(s.location!), _map.camera.zoom.clamp(14, 17));
   }
 
@@ -145,6 +139,7 @@ class _CityMapViewState extends ConsumerState<CityMapView>
     final dark = Theme.of(context).brightness == Brightness.dark;
     final tt = ref.watch(timetableProvider);
     final sim = ref.watch(simulationControllerProvider);
+    final engine = ref.watch(engineProvider);
     final location = ref.watch(locationProvider);
     final fa = ref.watch(
       settingsProvider.select((s) => s.languageCode == 'fa'),
@@ -190,12 +185,7 @@ class _CityMapViewState extends ConsumerState<CityMapView>
           ),
           children: [
             TileLayer(
-              urlTemplate: dark
-                  ? AppConfig.cartoDarkTileUrl
-                  : AppConfig.cartoLightTileUrl,
-              fallbackUrl: AppConfig.osmTileUrl,
-              subdomains: const ['a', 'b', 'c', 'd'],
-              retinaMode: RetinaMode.isHighDensity(context),
+              urlTemplate: AppConfig.osmTileUrl,
               userAgentPackageName: AppConfig.userAgentPackage,
               maxNativeZoom: 19,
             ),
@@ -308,7 +298,7 @@ class _CityMapViewState extends ConsumerState<CityMapView>
             RichAttributionWidget(
               alignment: AttributionAlignment.bottomLeft,
               showFlutterMapAttribution: false,
-              attributions: [TextSourceAttribution(l.mapAttributionCarto)],
+              attributions: [TextSourceAttribution(l.mapAttribution)],
             ),
           ],
         ),
@@ -355,6 +345,17 @@ class _CityMapViewState extends ConsumerState<CityMapView>
               warning: true,
               icon: LucideIcons.circleAlert,
               child: Text(l.mapNoCoordinates),
+            ),
+          ),
+        if (engine.isClosed(ref.watch(simulationControllerProvider).time))
+          PositionedDirectional(
+            top: missing ? 60 : 12,
+            start: 12,
+            end: 72,
+            child: InfoBanner(
+              warning: true,
+              icon: LucideIcons.circleAlert,
+              child: Text(l.serviceClosedToday),
             ),
           ),
         DraggableScrollableSheet(

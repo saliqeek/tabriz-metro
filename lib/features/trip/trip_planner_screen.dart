@@ -17,6 +17,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../automations/automation_controller.dart';
 import '../location/location_controller.dart';
 import '../stations/station_picker.dart';
+import 'active_trip_view.dart';
 
 class TripPlannerScreen extends ConsumerStatefulWidget {
   const TripPlannerScreen({super.key, this.fromId, this.toId});
@@ -34,6 +35,13 @@ class _TripPlannerScreenState extends ConsumerState<TripPlannerScreen> {
   String? _toId;
   bool _fromLocation = false;
   bool _showAllStops = false;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -117,8 +125,19 @@ class _TripPlannerScreenState extends ConsumerState<TripPlannerScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.tripPlanner)),
       body: ListView(
+        controller: _scroll,
         padding: const EdgeInsets.all(AppSizes.gutter),
         children: [
+          const ActiveTripView(),
+          const SizedBox(height: 16),
+          if (engine.isClosed(now)) ...[
+            InfoBanner(
+              warning: true,
+              icon: LucideIcons.circleAlert,
+              child: Text(l.serviceClosedToday),
+            ),
+            const SizedBox(height: 16),
+          ],
           AppCard(
             padding: const EdgeInsets.all(8),
             child: Row(
@@ -198,6 +217,14 @@ class _TripPlannerScreenState extends ConsumerState<TripPlannerScreen> {
                 final ok = await ref
                     .read(automationControllerProvider)
                     .startTrip(plan);
+                // Bring the active-trip card (top of the list) into view.
+                if (_scroll.hasClients) {
+                  _scroll.animateTo(
+                    0,
+                    duration: const Duration(milliseconds: 450),
+                    curve: Curves.easeOutCubic,
+                  );
+                }
                 messenger.showSnackBar(
                   SnackBar(
                     content: Text(ok ? l.tripStarted : l.notificationsDenied),

@@ -12,14 +12,14 @@ Next trains, live countdowns, line &amp; city maps, a trip planner and smart rem
 
 <br>
 
-[![CI](https://github.com/TssHack/tabriz-metro/actions/workflows/ci.yml/badge.svg)](https://github.com/TssHack/tabriz-metro/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/TssHack/tabriz-metro?display_name=tag&sort=semver&color=1D4ED8)](https://github.com/TssHack/tabriz-metro/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/TssHack/tabriz-metro/total?color=0E8A5F)](https://github.com/TssHack/tabriz-metro/releases)
+[![CI](https://github.com/saliqeek/tabriz-metro/actions/workflows/ci.yml/badge.svg)](https://github.com/saliqeek/tabriz-metro/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/saliqeek/tabriz-metro?display_name=tag&sort=semver&color=1D4ED8)](https://github.com/saliqeek/tabriz-metro/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/saliqeek/tabriz-metro/total?color=0E8A5F)](https://github.com/saliqeek/tabriz-metro/releases)
 [![Flutter](https://img.shields.io/badge/Flutter-3-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-D7263D.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/TssHack/tabriz-metro?style=flat&color=B45309)](https://github.com/TssHack/tabriz-metro/stargazers)
+[![Stars](https://img.shields.io/github/stars/saliqeek/tabriz-metro?style=flat&color=B45309)](https://github.com/saliqeek/tabriz-metro/stargazers)
 
-[**Download APK**](https://github.com/TssHack/tabriz-metro/releases/latest) ·
+[**Download APK**](https://github.com/saliqeek/tabriz-metro/releases/latest) ·
 [**Features**](#-features) ·
 [**Screenshots**](#-screenshots) ·
 [**Build**](#-getting-started) ·
@@ -92,7 +92,7 @@ Tabriz Metro Line 1 runs 18 stations from **Eyl Goli** to **Noor**, but its time
 
 ## 📥 Download
 
-Grab the latest build from **[GitHub Releases](https://github.com/TssHack/tabriz-metro/releases/latest)**.
+Grab the latest build from **[GitHub Releases](https://github.com/saliqeek/tabriz-metro/releases/latest)**.
 
 | File | Best for |
 |---|---|
@@ -115,7 +115,7 @@ Once installed, the app keeps itself up to date through the built-in updater.
 **Requirements:** [Flutter](https://docs.flutter.dev/get-started/install) stable (Dart 3), and the Android SDK for Android builds.
 
 ```bash
-git clone https://github.com/TssHack/tabriz-metro.git
+git clone https://github.com/saliqeek/tabriz-metro.git
 cd tabriz-metro
 
 flutter pub get      # also generates localizations
@@ -203,7 +203,7 @@ Locally you can use `android/key.properties` (`storeFile`, `storePassword`, `key
 | Official holidays 1404–1405 | [`data/iran-holidays.json`](data/iran-holidays.json) |
 
 > [!WARNING]
-> **Help us verify the data.** Station coordinates come from OSM and have not been officially verified. OSM lists *Salar-e Melli* as "Meydan-e Qotb", so it was matched by route order. Lunar holiday dates are computed and may be off by one day. If you spot a mistake, please [open an issue](https://github.com/TssHack/tabriz-metro/issues/new).
+> **Help us verify the data.** Station coordinates come from OSM and have not been officially verified. OSM lists *Salar-e Melli* as "Meydan-e Qotb", so it was matched by route order. Lunar holiday dates are computed and may be off by one day. If you spot a mistake, please [open an issue](https://github.com/saliqeek/tabriz-metro/issues/new).
 
 ## 🤝 Contributing
 
@@ -227,9 +227,8 @@ Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributor
 <table>
   <tr>
     <td>
-      <b>Ehsan Fazli</b><br>
-      🌐 <a href="https://ehsanfazli.ir">ehsanfazli.ir</a><br>
-      🐙 <a href="https://github.com/TssHack">@TssHack</a>
+      <b>Salar</b><br>
+      ✉️ <a href="mailto:dev.cfg.ir@gmail.com">dev.cfg.ir@gmail.com</a>
     </td>
   </tr>
 </table>

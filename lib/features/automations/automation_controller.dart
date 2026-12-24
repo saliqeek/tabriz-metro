@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../app/settings.dart';
 import '../../core/utils/format.dart';
+import '../../core/utils/time_format.dart';
 import '../../data/models/models.dart';
 import '../../domain/automation/reminders.dart';
 import '../../domain/geo/geo.dart';
@@ -77,7 +78,7 @@ class AutomationController {
     final engine = ref.read(engineProvider);
     final tt = engine.timetable;
     final texts = _texts();
-    final now = DateTime.now();
+    final now = tehranNow();
 
     await svc.cancelBlock(ReminderIds.leaveNow);
     final ln = s.leaveNow;
@@ -137,7 +138,7 @@ class AutomationController {
     final r = planDestinationAlert(
       plan: plan,
       texts: _texts(),
-      now: DateTime.now(),
+      now: tehranNow(),
     );
     if (r != null) await svc.schedule(r);
     return granted || !svc.supported;

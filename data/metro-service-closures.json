@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "note": "Full-day service closures of Tabriz Metro Line 1, sourced from official announcements. Dates are Gregorian; lunar dates may differ by ±1 day from the official Iranian calendar.",
+  "closures": [
+    {"date":"2025-03-21","jalali":"1404/01/01","nameFa":"تعطیلی نوروز — ۱ فروردین","nameEn":"Nowruz closure — 1 Farvardin","kind":"full","sourceFa":"خبرگزاری مهر / ایرنا ۱۴۰۴ — تعطیلی تونل شمالی حد فاصل میدان کهن تا قونقا","sourceEn":"IRNA/Mehr, March 2025"},
+    {"date":"2025-03-22","jalali":"1404/01/02","nameFa":"تعطیلی نوروز — ۲ فروردین","nameEn":"Nowruz closure — 2 Farvardin","kind":"full","sourceFa":"خبرگزاری مهر / ایرنا","sourceEn":"IRNA/Mehr"},
+    {"date":"2025-03-23","jalali":"1404/01/03","nameFa":"تعطیلی نوروز — ۳ فروردین","nameEn":"Nowruz closure — 3 Farvardin","kind":"full","sourceFa":"خبرگزاری مهر / ایرنا","sourceEn":"IRNA/Mehr"},
+    {"date":"2025-03-24","jalali":"1404/01/04","nameFa":"تعطیلی نوروز — ۴ فروردین","nameEn":"Nowruz closure — 4 Farvardin","kind":"full","sourceFa":"خبرگزاری مهر / ایرنا","sourceEn":"IRNA/Mehr"},
+    {"date":"2025-04-01","jalali":"1404/01/12","nameFa":"تعطیلی نوروز — ۱۲ فروردین","nameEn":"Nowruz closure — 12 Farvardin","kind":"full","sourceFa":"خبرگزاری مهر / ایرنا","sourceEn":"IRNA/Mehr"},
+    {"date":"2025-04-02","jalali":"1404/01/13","nameFa":"تعطیلی نوروز — ۱۳ فروردین","nameEn":"Nowruz closure — 13 Farvardin","kind":"full","sourceFa":"خبرگزاری مهر / ایرنا","sourceEn":"IRNA/Mehr"},
+    {"date":"2025-07-05","jalali":"1404/04/14","nameFa":"تاسوعای حسینی","nameEn":"Tasua","kind":"full","sourceFa":"YJC — تعطیلی خدمات ناوگان متروی تبریز در ایام تاسوعا و عاشورا (۱۴۰۴)","sourceEn":"YJC, July 2025"},
+    {"date":"2025-07-06","jalali":"1404/04/15","nameFa":"عاشورای حسینی","nameEn":"Ashura","kind":"full","sourceFa":"YJC — تعطیلی خدمات ناوگان متروی تبریز در ایام تاسوعا و عاشورا (۱۴۰۴)","sourceEn":"YJC, July 2025"},
+    {"date":"2026-03-11","jalali":"1404/12/20","nameFa":"۲۱ رمضان — شهادت امام علی (ع)","nameEn":"21 Ramadan (Martyrdom of Imam Ali)","kind":"full","sourceFa":"YJC/قطره — جمعه و تعطیلات رسمی (بجز عاشورا و ۲۱ رمضان) ۰۷:۳۰–۲۱:۰۰","sourceEn":"YJC/Ghatreh, June 2025"},
+    {"date":"2026-06-25","jalali":"1405/04/04","nameFa":"تاسوعای حسینی","nameEn":"Tasua","kind":"full","sourceFa":"YJC — الگوی سالانهٔ تعطیلی مترو در تاسوعا و عاشورا","sourceEn":"YJC annual pattern"},
+    {"date":"2026-06-26","jalali":"1405/04/05","nameFa":"عاشورای حسینی","nameEn":"Ashura","kind":"full","sourceFa":"YJC — الگوی سالانهٔ تعطیلی مترو در تاسوعا و عاشورا","sourceEn":"YJC annual pattern"},
+    {"date":"2027-02-28","jalali":"1405/12/09","nameFa":"۲۱ رمضان — شهادت امام علی (ع)","nameEn":"21 Ramadan (Martyrdom of Imam Ali)","kind":"full","sourceFa":"YJC/قطره — بجز عاشورا و ۲۱ رمضان","sourceEn":"YJC/Ghatreh, June 2025"}
+  ]
+}

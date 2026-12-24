@@ -30,7 +30,12 @@ final simulationEngineProvider = Provider<SimulationEngine>((ref) {
     settingsProvider.select((s) => s.scheduleOverride),
   );
   return SimulationEngine(
-    ScheduleEngine(data.timetable, data.holidays, override: override),
+    ScheduleEngine(
+      data.timetable,
+      data.holidays,
+      override: override,
+      closures: data.closures,
+    ),
     geometry: geometry,
   );
 });
@@ -71,7 +76,7 @@ class SimulationController extends Notifier<SimulationState> {
     });
     _engine = engine;
     final clock = SimulationClock(
-      initialTime: tehranNow(),
+      initialTime: ref.read(nowProvider),
       wallClock: tehranNow,
     );
     _clock = clock;

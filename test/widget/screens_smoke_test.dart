@@ -33,7 +33,7 @@ void main() {
   setUpAll(() {
     PackageInfo.setMockInitialValues(
       appName: 'Tabriz Metro',
-      packageName: 'ir.ehsanfazli.tabriz_metro',
+      packageName: 'ir.irdev.tabriz_metro',
       version: '1.0.0',
       buildNumber: '1',
       buildSignature: '',

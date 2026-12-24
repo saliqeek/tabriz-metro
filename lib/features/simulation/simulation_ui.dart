@@ -7,7 +7,6 @@ import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/settings.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/utils/format.dart';
 import '../../core/utils/time_format.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models/models.dart';
@@ -754,6 +753,7 @@ class _SimulationHomePreviewState extends ConsumerState<SimulationHomePreview> {
     final t = context.tokens;
     final fmt = ref.watch(formatProvider);
     final tt = ref.watch(timetableProvider);
+    final engine = ref.watch(engineProvider);
     final controller = ref.read(simulationControllerProvider.notifier);
     final fa = ref.watch(
       settingsProvider.select((s) => s.languageCode == 'fa'),
@@ -808,6 +808,17 @@ class _SimulationHomePreviewState extends ConsumerState<SimulationHomePreview> {
                 ),
               ),
               const SizedBox(height: 6),
+              if (engine.isClosed(snap.time)) ...[
+                const SizedBox(height: 6),
+                Text(
+                  l.serviceClosedToday,
+                  style: TextStyle(
+                    color: t.warning,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
               Row(
                 children: [
                   Expanded(

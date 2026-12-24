@@ -8,11 +8,13 @@ import '../../app/router.dart';
 import '../../app/settings.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/format.dart';
+import '../../core/utils/time_format.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models/models.dart';
 import '../../domain/schedule/schedule_engine.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../stations/station_picker.dart';
+import '../simulation/simulation_controller.dart';
 import '../simulation/simulation_ui.dart';
 import '../update/update_controller.dart';
 
@@ -25,7 +27,7 @@ class HomeScreen extends ConsumerWidget {
     final t = context.tokens;
     final station = ref.watch(selectedStationProvider);
     final engine = ref.watch(engineProvider);
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(simulationControllerProvider).time;
     final fmt = ref.watch(formatProvider);
     final fa = ref.watch(
       settingsProvider.select((s) => s.languageCode == 'fa'),
@@ -87,6 +89,27 @@ class HomeScreen extends ConsumerWidget {
                             child: Text(l.view),
                           ),
                         ],
+                      ),
+                    ),
+                  ],
+                  if (engine.isClosed(now)) ...[
+                    const SizedBox(height: 12),
+                    InfoBanner(
+                      warning: true,
+                      icon: LucideIcons.circleAlert,
+                      child: Text(
+                        '${l.serviceClosedToday} — ${engine.closureOn(now)?.name(persian: fa) ?? ''}',
+                      ),
+                    ),
+                  ] else if (engine.nextClosure(now) case final c?) ...[
+                    const SizedBox(height: 12),
+                    InfoBanner(
+                      icon: LucideIcons.calendarX,
+                      child: Text(
+                        l.nextClosure(
+                          c.name(persian: fa),
+                          _closureDate(c.date, fa: fa, fmt: fmt),
+                        ),
                       ),
                     ),
                   ],
@@ -156,6 +179,12 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+String _closureDate(DateTime date, {required bool fa, required Fmt fmt}) {
+  if (!fa) return '${date.year}/${date.month}/${date.day}';
+  final j = JalaliDate.fromGregorian(date);
+  return fmt.digits('${j.day} ${j.monthNameFa} ${j.year}');
 }
 
 class _Hero extends StatelessWidget {
@@ -438,13 +467,19 @@ class DepartureCard extends StatelessWidget {
                     ),
                   )
                 else ...[
-                  Text(
-                    mins == 0 ? l.now : fmt.digits(mins),
-                    style: TextStyle(
-                      fontSize: 44,
-                      height: 1,
-                      fontWeight: FontWeight.w800,
-                      color: mins <= 2 ? t.line1 : t.primary,
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        mins == 0 ? l.now : fmt.digits(mins),
+                        style: TextStyle(
+                          fontSize: 44,
+                          height: 1,
+                          fontWeight: FontWeight.w800,
+                          color: mins <= 2 ? t.line1 : t.primary,
+                        ),
+                      ),
                     ),
                   ),
                   if (mins > 0) ...[
@@ -457,7 +492,7 @@ class DepartureCard extends StatelessWidget {
                       ),
                     ),
                   ],
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [

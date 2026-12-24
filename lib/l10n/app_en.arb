@@ -81,6 +81,26 @@
   "stopsCount": "{count} stops",
   "startTrip": "Start trip",
   "tripStarted": "Destination alert set",
+  "activeTrip": "Active trip",
+  "remainingToDestination": "to destination",
+  "arrivedAtDestination": "You have arrived",
+  "cancelTrip": "Cancel trip",
+  "serviceClosedToday": "Metro is closed today",
+  "nextClosure": "Next full closure: {name} — {date}",
+  "@nextClosure": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceClosedReason": "{name}",
+  "@serviceClosedReason": {"placeholders": {"name": {"type": "String"}}},
+  "nextClosureOn": "Next closure: {date}",
+  "@nextClosureOn": {"placeholders": {"date": {"type": "String"}}},
   "departure": "Departure",
   "arrival": "Arrival",
   "total": "Total",
@@ -170,9 +190,8 @@
   "view": "View",
   "openSource": "Open source · MIT",
   "developer": "Developer",
-  "developerName": "Ehsan Fazli",
-  "website": "Website",
-  "github": "GitHub",
+  "developerName": "Salar",
+  "email": "Email",
   "project": "Project",
   "sourceCode": "Source code",
   "reportIssue": "Report an issue",
@@ -201,7 +220,6 @@
   "trainsRunning": "{count} trains running",
   "swapDirection": "Switch direction",
   "serviceEnded": "Service ended for today",
-  "mapAttributionCarto": "© OpenStreetMap contributors © CARTO",
   "nextTrainLabel": "Next train",
   "lineOne": "Line 1",
   "simPositionsNote": "Simulated positions based on the timetable",
