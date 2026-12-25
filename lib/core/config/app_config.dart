@@ -13,7 +13,13 @@ abstract final class AppConfig {
   static const releasesApi =
       'https://api.github.com/repos/$repoOwner/$repoName/releases';
 
+  /// Public developer site, shown in the Bazaar build instead of GitHub.
+  static const websiteUrl = 'https://ir-dev.ir/';
+
   static const developerEmail = 'dev.cfg.ir@gmail.com';
+
+  /// Support email shown in the Bazaar build (matches the store listing).
+  static const supportEmail = 'salitubex@gmail.com';
 
   /// Store listing for ratings and reviews.
   static const packageId = 'ir.irdev.tabriz_metro';

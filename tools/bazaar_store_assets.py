@@ -11,12 +11,12 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "store-files"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# 1) 512x512 icon (Bazaar requirement: PNG, no transparency is safer).
-icon = Image.open(ROOT / "assets" / "logo" / "logo-main.png").convert("RGBA")
+# 1) 512x512 icon full-bleed (Bazaar requirement: PNG, no transparency is safer).
+# `logo.png` is the complete artwork on the navy background, so the logo fills
+# the whole icon edge to edge without a white frame.
+icon = Image.open(ROOT / "assets" / "logo" / "logo.png").convert("RGB")
 icon = icon.resize((512, 512), Image.LANCZOS)
-bg = Image.new("RGB", (512, 512), (255, 255, 255))
-bg.paste(icon, mask=icon.split()[3])
-bg.save(OUT / "icon-512.png", optimize=True)
+icon.save(OUT / "icon-512.png", optimize=True)
 
 # 2) Persian screenshots: 780x1688 from docs/screenshots/fa-light-*.webp -> PNG.
 shots = sorted((ROOT / "docs" / "screenshots").glob("fa-light-*.webp"))

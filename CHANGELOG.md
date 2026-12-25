@@ -18,7 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Version bumped to `1.1.4+6`.
+- Version bumped to `1.1.4+7`.
+- Store build hides the GitHub project completely: in the Bazaar build the
+  About screen has no open-source pill, no source code / report issue / star
+  links and no “Project” section. It shows the support email
+  `salitubex@gmail.com` and the website `https://ir-dev.ir/` instead, and the
+  share text points to the Bazaar app page.
+- Launcher icon and store icon are full-bleed from the logo artwork (no white
+  margin), so the logo fills the whole icon.
+- Universal release APK with `arm64-v8a`, `armeabi-v7a` and `x86_64`.
+- Store screenshots `01-about.png` and `05-settings.png` retaken from the
+  Bazaar build.
 
 ## [1.1.3] - 2026-12-25
 

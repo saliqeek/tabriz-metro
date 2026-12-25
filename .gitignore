@@ -57,3 +57,6 @@ android/.kotlin/
 
 # Local Gradle home used to reach maven mirrors (not committed)
 /.gradle-home/
+
+# Confidential release notes and secrets (never commit)
+/PASS AND SECRETS/

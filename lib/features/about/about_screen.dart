@@ -61,15 +61,17 @@ class AboutScreen extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: TextStyle(color: t.fgMuted),
           ),
-          const SizedBox(height: 8),
-          Center(
-            child: Pill(
-              icon: LucideIcons.code,
-              label: l.openSource,
-              background: t.successSoft,
-              foreground: t.success,
+          if (!AppConfig.bazaarStoreBuild) ...[
+            const SizedBox(height: 8),
+            Center(
+              child: Pill(
+                icon: LucideIcons.code,
+                label: l.openSource,
+                background: t.successSoft,
+                foreground: t.success,
+              ),
             ),
-          ),
+          ],
           SectionTitle(l.developer),
           AppCard(
             padding: EdgeInsets.zero,
@@ -88,9 +90,18 @@ class AboutScreen extends ConsumerWidget {
                 link(
                   LucideIcons.mail,
                   l.email,
-                  'mailto:${AppConfig.developerEmail}',
-                  subtitle: AppConfig.developerEmail,
+                  'mailto:${AppConfig.bazaarStoreBuild ? AppConfig.supportEmail : AppConfig.developerEmail}',
+                  subtitle: AppConfig.bazaarStoreBuild
+                      ? AppConfig.supportEmail
+                      : AppConfig.developerEmail,
                 ),
+                if (AppConfig.bazaarStoreBuild)
+                  link(
+                    LucideIcons.globe,
+                    l.website,
+                    AppConfig.websiteUrl,
+                    subtitle: AppConfig.websiteUrl,
+                  ),
               ],
             ),
           ),
@@ -107,19 +118,25 @@ class AboutScreen extends ConsumerWidget {
               onTap: openBazaarRating,
             ),
           ),
-          SectionTitle(l.project),
+          if (!AppConfig.bazaarStoreBuild) SectionTitle(l.project),
           AppCard(
             padding: EdgeInsets.zero,
             child: Column(
               children: [
-                link(LucideIcons.codeXml, l.sourceCode, AppConfig.repoUrl),
-                link(LucideIcons.bug, l.reportIssue, AppConfig.issuesNewUrl),
-                link(LucideIcons.star, l.starProject, AppConfig.repoUrl),
+                if (!AppConfig.bazaarStoreBuild) ...[
+                  link(LucideIcons.codeXml, l.sourceCode, AppConfig.repoUrl),
+                  link(LucideIcons.bug, l.reportIssue, AppConfig.issuesNewUrl),
+                  link(LucideIcons.star, l.starProject, AppConfig.repoUrl),
+                ],
                 ListTile(
                   leading: const Icon(LucideIcons.share2),
                   title: Text(l.shareApp),
                   onTap: () => SharePlus.instance.share(
-                    ShareParams(text: l.shareText(AppConfig.repoUrl)),
+                    ShareParams(
+                      text: AppConfig.bazaarStoreBuild
+                          ? l.shareTextStore(AppConfig.bazaarWebUrl)
+                          : l.shareText(AppConfig.repoUrl),
+                    ),
                   ),
                 ),
                 ListTile(

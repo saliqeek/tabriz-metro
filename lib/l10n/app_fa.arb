@@ -323,6 +323,7 @@
   "developer": "توسعه‌دهنده",
   "developerName": "سالار حاویزری",
   "email": "ایمیل",
+  "website": "وب‌سایت",
   "project": "پروژه",
   "sourceCode": "کد منبع",
   "reportIssue": "گزارش مشکل",
@@ -330,6 +331,14 @@
   "shareApp": "معرفی به دوستان",
   "shareText": "مترو تبریز — زمان حرکت قطارهای خط ۱ تبریز، متن‌باز و رایگان: {url}",
   "@shareText": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "shareTextStore": "مترو تبریز — زمان حرکت قطارهای خط ۱ تبریز، رایگان در بازار: {url}",
+  "@shareTextStore": {
     "placeholders": {
       "url": {
         "type": "String"
