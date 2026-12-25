@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-25
+
+### Fixed
+
+- Launcher icon: removed the adaptive icon inset so the logo fills the icon
+  area at the same size as other icons and all logo details are visible.
+- Version bumped to `1.1.3+5`.
+
 ## [1.1.2] - 2026-12-24
 
 ### Added
@@ -47,5 +55,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Releases updater with SHA-256 verification (Android).
 - Persian (RTL) and English localization; Vazirmatn font.
 
-[Unreleased]: https://github.com/saliqeek/tabriz-metro/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/saliqeek/tabriz-metro/compare/v1.1.3...HEAD
 [1.0.0]: https://github.com/saliqeek/tabriz-metro/releases/tag/v1.0.0
+[1.1.3]: https://github.com/saliqeek/tabriz-metro/releases/tag/v1.1.3
