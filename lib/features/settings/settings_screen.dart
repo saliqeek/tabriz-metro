@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/settings.dart';
+import '../../core/config/app_config.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/common.dart';
 import '../../domain/geo/geo.dart';
@@ -177,33 +178,37 @@ class SettingsScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             child: Column(
               children: [
-                SwitchListTile(
-                  secondary: const Icon(LucideIcons.refreshCw),
-                  title: Text(l.autoCheckUpdates),
-                  value: s.autoCheckUpdates,
-                  onChanged: (v) =>
-                      n.update((x) => x.copyWith(autoCheckUpdates: v)),
-                ),
-                label(l.updateChannel, LucideIcons.gitBranch),
-                seg(
-                  [
-                    (UpdateChannel.stable, l.channelStable),
-                    (UpdateChannel.beta, l.channelBeta),
-                  ],
-                  s.updateChannel,
-                  (v) => n.update((x) => x.copyWith(updateChannel: v)),
-                ),
+                if (!AppConfig.bazaarStoreBuild) ...[
+                  SwitchListTile(
+                    secondary: const Icon(LucideIcons.refreshCw),
+                    title: Text(l.autoCheckUpdates),
+                    value: s.autoCheckUpdates,
+                    onChanged: (v) =>
+                        n.update((x) => x.copyWith(autoCheckUpdates: v)),
+                  ),
+                  label(l.updateChannel, LucideIcons.gitBranch),
+                  seg(
+                    [
+                      (UpdateChannel.stable, l.channelStable),
+                      (UpdateChannel.beta, l.channelBeta),
+                    ],
+                    s.updateChannel,
+                    (v) => n.update((x) => x.copyWith(updateChannel: v)),
+                  ),
+                ],
                 ListTile(
                   leading: const Icon(LucideIcons.info),
                   title: Text(l.currentVersion),
                   subtitle: Text(fmt.digits(version)),
-                  trailing: TextButton(
-                    onPressed: () {
-                      ref.read(updateControllerProvider.notifier).check();
-                      context.push(Routes.update);
-                    },
-                    child: Text(l.checkNow),
-                  ),
+                  trailing: AppConfig.bazaarStoreBuild
+                      ? null
+                      : TextButton(
+                          onPressed: () {
+                            ref.read(updateControllerProvider.notifier).check();
+                            context.push(Routes.update);
+                          },
+                          child: Text(l.checkNow),
+                        ),
                 ),
               ],
             ),

@@ -27,6 +27,8 @@ class _UpdateScreenState extends ConsumerState<UpdateScreen> {
   @override
   void initState() {
     super.initState();
+    // The Bazaar build has no GitHub self-installer; Bazaar does the updates.
+    if (AppConfig.bazaarStoreBuild) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final phase = ref.read(updateControllerProvider).phase;
       if (phase == UpdatePhase.idle || phase == UpdatePhase.error) {
@@ -73,56 +75,58 @@ class _UpdateScreenState extends ConsumerState<UpdateScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          switch (s.phase) {
-            UpdatePhase.idle || UpdatePhase.checking => Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: 12),
-                  Text(l.checking),
-                ],
-              ),
-            ),
-            UpdatePhase.upToDate => EmptyState(
-              icon: LucideIcons.shieldCheck,
-              message: l.upToDate,
-              action: OutlinedButton.icon(
-                onPressed: c.check,
-                icon: const Icon(LucideIcons.refreshCw, size: 18),
-                label: Text(l.checkNow),
-              ),
-            ),
-            UpdatePhase.error => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                InfoBanner(
-                  warning: true,
-                  icon: LucideIcons.triangleAlert,
-                  child: Text(_errorText(l, s)),
+          if (AppConfig.bazaarStoreBuild)
+            const _BazaarCard()
+          else ...[
+            switch (s.phase) {
+              UpdatePhase.idle || UpdatePhase.checking => Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: 12),
+                    Text(l.checking),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
+              ),
+              UpdatePhase.upToDate => EmptyState(
+                icon: LucideIcons.shieldCheck,
+                message: l.upToDate,
+                action: OutlinedButton.icon(
                   onPressed: c.check,
                   icon: const Icon(LucideIcons.refreshCw, size: 18),
-                  label: Text(l.retry),
+                  label: Text(l.checkNow),
                 ),
-                const SizedBox(height: 8),
-                TextButton.icon(
-                  onPressed: () =>
-                      openExternal(r?.htmlUrl ?? AppConfig.releasesUrl),
-                  icon: const Icon(LucideIcons.externalLink, size: 18),
-                  label: Text(l.openReleasePage),
-                ),
-              ],
-            ),
-            _ when r != null => _ReleaseDetails(state: s),
-            _ => const SizedBox.shrink(),
-          },
-          const SizedBox(height: 16),
-          const _BazaarCard(),
-          const SizedBox(height: 8),
-          if (canSelfInstall)
+              ),
+              UpdatePhase.error => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  InfoBanner(
+                    warning: true,
+                    icon: LucideIcons.triangleAlert,
+                    child: Text(_errorText(l, s)),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: c.check,
+                    icon: const Icon(LucideIcons.refreshCw, size: 18),
+                    label: Text(l.retry),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    onPressed: () =>
+                        openExternal(r?.htmlUrl ?? AppConfig.releasesUrl),
+                    icon: const Icon(LucideIcons.externalLink, size: 18),
+                    label: Text(l.openReleasePage),
+                  ),
+                ],
+              ),
+              _ when r != null => _ReleaseDetails(state: s),
+              _ => const SizedBox.shrink(),
+            },
+            const SizedBox(height: 16),
+            const _BazaarCard(),
+            const SizedBox(height: 8),
             SwitchListTile(
               value: settings.wifiOnly,
               onChanged: (v) => ref
@@ -131,6 +135,7 @@ class _UpdateScreenState extends ConsumerState<UpdateScreen> {
               title: Text(l.wifiOnly),
               secondary: const Icon(LucideIcons.wifi),
             ),
+          ],
         ],
       ),
     );

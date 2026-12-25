@@ -8,6 +8,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../app/settings.dart';
+import '../../core/config/app_config.dart';
 import '../../data/repositories/update_repository.dart';
 import '../../domain/update/releases.dart';
 import '../../domain/update/semver.dart';
@@ -85,7 +86,9 @@ final updateRepositoryProvider = Provider<UpdateRepository>(
 );
 
 /// Whether this build can download and install APKs itself.
-bool get canSelfInstall => !kIsWeb && Platform.isAndroid;
+/// The Bazaar build gets its updates from Bazaar.
+bool get canSelfInstall =>
+    !kIsWeb && Platform.isAndroid && !AppConfig.bazaarStoreBuild;
 
 class UpdateController extends Notifier<UpdateState> {
   String? _apkPath;
@@ -109,6 +112,7 @@ class UpdateController extends Notifier<UpdateState> {
 
   /// Daily background check from app start.
   Future<void> autoCheck() async {
+    if (AppConfig.bazaarStoreBuild) return;
     final s = ref.read(settingsProvider);
     if (!s.autoCheckUpdates) return;
     final last = s.lastUpdateCheck;

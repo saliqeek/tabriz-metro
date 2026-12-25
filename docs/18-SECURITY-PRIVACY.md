@@ -20,9 +20,12 @@
 | `POST_NOTIFICATIONS` | یادآور حرکت و به‌روزرسانی زنده سفر |
 | `RECEIVE_BOOT_COMPLETED` | بازسازی یادآورهای زمان‌بندی‌شده پس از راه‌اندازی دوباره |
 | `VIBRATE` | لرزش یادآورها |
-| `REQUEST_INSTALL_PACKAGES` | نصب نسخه به‌روز از GitHub یا بازار |
+| `REQUEST_INSTALL_PACKAGES` | نصب نسخه به‌روز از GitHub یا بازار (در بیلد بازار حذف می‌شود) |
+| `READ_EXTERNAL_STORAGE` (تا API 32)، `READ_MEDIA_IMAGES`، `READ_MEDIA_VIDEO`، `READ_MEDIA_AUDIO` | از کتابخانه `open_filex` که فایل APK دانلودشده را به نصب‌کننده اندروید می‌دهد. برنامه این مجوزها را درخواست نمی‌کند و در بیلد بازار حذف می‌شوند |
 
 موقعیت فقط پس از اجازه کاربر خوانده می‌شود. در صورت رد اجازه، برنامه بدون آن کار می‌کند.
+
+بیلد فروشگاه بازار (`BAZAAR_STORE=true`) به‌روزرسان GitHub را ندارد، پس `REQUEST_INSTALL_PACKAGES` و مجوزهای رسانه‌ای بالا در آن نیستند.
 
 ## ۳. شبکه
 

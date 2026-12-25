@@ -3,6 +3,10 @@ abstract final class AppConfig {
   static const repoOwner = 'saliqeek';
   static const repoName = 'tabriz-metro';
 
+  /// True in the Cafe Bazaar build (`--dart-define=BAZAAR_STORE=true`).
+  /// Bazaar updates the app itself, so this build has no GitHub self-installer.
+  static const bazaarStoreBuild = bool.fromEnvironment('BAZAAR_STORE');
+
   static const repoUrl = 'https://github.com/$repoOwner/$repoName';
   static const issuesNewUrl = '$repoUrl/issues/new';
   static const releasesUrl = '$repoUrl/releases';

@@ -10,7 +10,7 @@
 | نام بسته (Package ID) | `ir.irdev.tabriz_metro` |
 | مخزن GitHub | `https://github.com/saliqeek/tabriz-metro` |
 | شاخه اصلی | `main` |
-| نسخه فعلی | `1.1.3+5` (فایل `pubspec.yaml`) |
+| نسخه فعلی | `1.1.4+6` (فایل `pubspec.yaml`) |
 | ایمیل توسعه‌دهنده | `dev.cfg.ir@gmail.com` (در `lib/core/config/app_config.dart`) |
 | صفحه برنامه در بازار | `bazaar://details?id=ir.irdev.tabriz_metro` |
 | لینک وب بازار | `https://cafebazaar.ir/app/ir.irdev.tabriz_metro` |

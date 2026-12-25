@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-25
+
+### Added
+
+- Cafe Bazaar store build (`--dart-define=BAZAAR_STORE=true`): no GitHub
+  self-installer, no update channel settings and no install-packages or
+  media permissions. Bazaar updates the app itself.
+- Public privacy policy in `PRIVACY.md` (Persian and English) for the store
+  listing.
+
+### Changed
+
+- Version bumped to `1.1.4+6`.
+
 ## [1.1.3] - 2026-12-25
 
 ### Fixed
@@ -55,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Releases updater with SHA-256 verification (Android).
 - Persian (RTL) and English localization; Vazirmatn font.
 
-[Unreleased]: https://github.com/saliqeek/tabriz-metro/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/saliqeek/tabriz-metro/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/saliqeek/tabriz-metro/releases/tag/v1.1.4
 [1.0.0]: https://github.com/saliqeek/tabriz-metro/releases/tag/v1.0.0
 [1.1.3]: https://github.com/saliqeek/tabriz-metro/releases/tag/v1.1.3

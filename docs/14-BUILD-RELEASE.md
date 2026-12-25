@@ -66,6 +66,21 @@ flutter build apk --debug
 flutter build apk --release --split-per-abi   # مرحله بعد
 ```
 
+## ۴.۱. بیلد فروشگاه بازار
+
+برای انتشار در کافه‌بازار، نسخه را با پرچم `BAZAAR_STORE` بسازید:
+
+```bash
+flutter build apk --release --dart-define=BAZAAR_STORE=true
+```
+
+در این بیلد:
+
+- به‌روزرسان GitHub خاموش است و فقط کارت «به‌روزرسانی از بازار» می‌ماند.
+- مجوز `REQUEST_INSTALL_PACKAGES` و مجوزهای رسانه‌ای حذف می‌شوند.
+
+روی GitHub Releases همچنان بیلد پیش‌فرض (با به‌روزرسان) منتشر می‌شود.
+
 ## ۵. محل خروجی
 
 | فایل | مسیر |

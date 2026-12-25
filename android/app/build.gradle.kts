@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -20,6 +21,17 @@ fun signingValue(prop: String, env: String): String? =
 val releaseStoreFile = signingValue("storeFile", "ANDROID_KEYSTORE_PATH")
 val hasReleaseSigning = releaseStoreFile != null && file(releaseStoreFile).exists()
 
+// Store build: `flutter build apk --dart-define=BAZAAR_STORE=true`. Flutter passes
+// dart-defines to Gradle as a comma-separated list of base64 encoded pairs.
+val dartDefines = (project.findProperty("dart-defines") as String?) ?: ""
+val bazaarStore: Boolean = dartDefines.split(",").any { encoded ->
+    if (encoded.isEmpty()) return@any false
+    val decoded = runCatching {
+        String(Base64.getDecoder().decode(encoded))
+    }.getOrNull()
+    decoded == "BAZAAR_STORE=true"
+}
+
 android {
     namespace = "ir.irdev.tabriz_metro"
     compileSdk = flutter.compileSdkVersion
@@ -38,6 +50,10 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     signingConfigs {
@@ -66,6 +82,17 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     // Cafe Bazaar in-app updater (jitpack.io).
     implementation("com.github.cafebazaar:bazaarUpdater:1.2.1")
+}
+
+// Store build: drop the install-packages and media permissions.
+androidComponents {
+    onVariants { variant ->
+        if (bazaarStore) {
+            variant.sources.manifests?.addStaticManifestFile(
+                "src/bazaar/AndroidManifest.xml"
+            )
+        }
+    }
 }
 
 kotlin {
