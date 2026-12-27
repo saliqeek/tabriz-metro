@@ -48,7 +48,7 @@
 
 | فایل | صفحه | بیلد |
 | --- | --- | --- |
-| `01-about.png` | درباره برنامه (بدون GitHub؛ با ایمیل و `https://ir-dev.ir/`) | `1.1.4+7` بیلد بازار |
+| `01-about.png` | درباره برنامه (بدون GitHub؛ با ایمیل و وب‌سایت) — **باید دوباره گرفته شود**: این تصویر وب‌سایت قدیمی `https://ir-dev.ir/` را نشان می‌دهد | `1.1.4+7` بیلد بازار |
 | `02-automations.png` | یادآورها | `1.1.2+4` |
 | `03-home.png` | خانه؛ حرکت بعدی قطار | `1.1.2+4` |
 | `04-map.png` | نقشه خط و شهر | `1.1.2+4` |
@@ -65,7 +65,7 @@
 فایل آماده آپلود:
 
 - `build/bazaar/tabriz_metro-1.1.4+7-bazaar.apk` (اندازه ۶۷٬۹۷۳٬۱۳۴ بایت)
-- `sha256`: `c4593f8909046c6058b0ed31b7d30e0d93c76595e55aae07173a5fe815a0bc02`
+- `sha256`: `93939587d051b9fd81a9ab36e49c91f4293efeaf4cecd695cc54d2b2cea14a7d`
 
 همین فایل با همین هش در انتشار GitHub نسخه `v1.1.4` هم هست (بخش ۸).
 
@@ -78,7 +78,9 @@
 - امضا: `CN=Tabriz Metro, OU=Mobile, O=irdev, L=Tabriz, ST=East Azerbaijan, C=IR`؛ اثر انگشت گواهی SHA-256: `6dc26baf4af5b14cea4f249b81a96ea3f5ce9f4a3bd81c5863b64265bcc50c73`
 - ساخته‌شده با: `flutter build apk --release --dart-define=BAZAAR_STORE=true`
 
-در بیلد بازار، GitHub و لینک‌های منبع و گزارش خطا در صفحه «درباره» پنهان‌اند؛ به جای آن‌ها ایمیل `salitubex@gmail.com` و وب‌سایت `https://ir-dev.ir/` نمایش داده می‌شود. اشتراک‌گذاری برنامه هم به صفحه بازار (`https://cafebazaar.ir/app/ir.irdev.tabriz_metro`) اشاره می‌کند.
+در بیلد بازار، GitHub و لینک‌های منبع و گزارش خطا در صفحه «درباره» پنهان‌اند؛ به جای آن‌ها ایمیل `salitubex@gmail.com` و وب‌سایت `https://metrotabriz.loc.cc/` نمایش داده می‌شود. اشتراک‌گذاری برنامه هم به صفحه بازار (`https://cafebazaar.ir/app/ir.irdev.tabriz_metro`) اشاره می‌کند.
+
+وب‌سایت پروژه در مخزن جدا است: `https://github.com/saliqeek/tabriz-metro-website` (Astro، میزبانی Cloudflare). آدرس‌ها: `https://metrotabriz.loc.cc/` (فارسی)، `https://metrotabriz.loc.cc/en/` (انگلیسی)، `https://metrotabriz.loc.cc/privacy/` (حریم خصوصی).
 
 ## ۸. انتشار GitHub نسخه v1.1.4
 
@@ -88,9 +90,9 @@
 
 | فایل | اندازه (بایت) | SHA-256 |
 | --- | --- | --- |
-| `tabriz-metro-v1.1.4+7-bazaar.apk` — **همان APK نسخه بازار برای پیشخان** | ۶۷٬۹۷۳٬۱۳۴ | `c4593f8909046c6058b0ed31b7d30e0d93c76595e55aae07173a5fe815a0bc02` |
-| `tabriz-metro-v1.1.4+7-bazaar.apk.sha256` | ۹۹ | `17477d834d9febf056b200f2ceb5bf3d8649f0a4ff7fd50e4b72ba88ae4695a2` |
-| `checksums.txt` (خط اول برای APK بازار، سپس فایل‌های بیلد CI) | ۶۱۴ | `27829682d03841feea99468d8fcde53a2e39de12165863ee22ca98b2a3c94642` |
+| `tabriz-metro-v1.1.4+7-bazaar.apk` — **همان APK نسخه بازار برای پیشخان** (بیلد دوباره با وب‌سایت `https://metrotabriz.loc.cc/`) | ۶۷٬۹۷۳٬۱۳۴ | `93939587d051b9fd81a9ab36e49c91f4293efeaf4cecd695cc54d2b2cea14a7d` |
+| `tabriz-metro-v1.1.4+7-bazaar.apk.sha256` | ۹۹ | `d9831474fd2f5995dbe52b953091b3bf695da81cf26bde738f68eb3af58eb3d2` |
+| `checksums.txt` (خط اول برای APK بازار، سپس فایل‌های بیلد CI) | ۶۱۴ | `5dcd1200932ebf77a41653557aa5931a3a186650b18656f559c5cc9b644ad925` |
 | `tabriz-metro-v1.1.4-release.apk` (بیلد CI، universal) | ۶۹٬۴۹۷٬۶۶۲ | `61d546672138b229261f45f42e99731e0ef3595aa9427cf2e2b9abed31b902fd` |
 | `tabriz-metro-v1.1.4-arm64-v8a-release.apk` | ۲۸٬۰۲۲٬۱۹۶ | `f4215b0c4d94e11a16384defb9fe5ef316d74d89a5a1844cadedb2ef286727ff` |
 | `tabriz-metro-v1.1.4-armeabi-v7a-release.apk` | ۲۶٬۱۸۲٬۸۹۶ | `8599cbf44455b69315192474aaeff4dbbac481ea7a371c7cb87f969ce04f5467` |
@@ -106,7 +108,7 @@
 ## ۹. اطلاعات پشتیبانی در پیشخان
 
 - ایمیل پشتیبانی: `salitubex@gmail.com`
-- وب‌سایت فارسی: `https://ir-dev.ir/`
+- وب‌سایت فارسی: `https://metrotabriz.loc.cc/`
 - وب‌سایت انگلیسی: خالی
 - تلفن تماس: خالی
 
@@ -123,10 +125,10 @@
 2. صبر کنید تا بازار بررسی اطلاعات تماس به‌روزشده را تمام کند و وضعیت حساب در «تنظیمات» ← «اطلاعات ناشر» «تأییدشده» (`A`) شود.
 3. «برنامه‌ها» ← «برنامه‌های پیش‌نویس» ← «مترو تبریز» ← «ویرایش».
 4. در مرحله ۱ (آپلود): فایل `tabriz_metro-1.1.4+7-bazaar.apk` را بارگذاری کنید و بسته قدیمی (versionCode 6) را حذف کنید.
-5. در مرحله ۵ (اطلاعات پشتیبانی): وب‌سایت فارسی را به `https://ir-dev.ir/` تغییر دهید.
+5. در مرحله ۵ (اطلاعات پشتیبانی): وب‌سایت فارسی را به `https://metrotabriz.loc.cc/` تغییر دهید.
 6. در مرحله ۴ (اطلاعات برنامه): اگر متنی درباره GitHub بود حذف کنید؛ متن کامل بخش ۳ همین فایل را جایگزین کنید.
 7. در مرحله ۶ (تصاویر و آیکون): آیکون `icon-512.png` و تصاویر `01-about.png` و `05-settings.png` را جایگزین کنید.
 8. در مرحله ۷ (بازبینی): نوع انتشار را «انتشار دستی» بگذارید و «مرحله‌ی بعد» / ارسال برای بررسی را بزنید.
-9. سیاست حریم خصوصی: اگر پیشخان نشانی عمومی خواست، فایل `PRIVACY.md` باید روی `https://ir-dev.ir/` میزبانی شود؛ لینک GitHub در لیستینگ بازار نگذارید.
+9. سیاست حریم خصوصی: اگر پیشخان نشانی عمومی خواست، `https://metrotabriz.loc.cc/privacy/` را بگذارید (صفحه حریم خصوصی وب‌سایت). لینک GitHub در لیستینگ بازار نگذارید.
 
 پس از آن بازار APK را بررسی می‌کند. تا تأیید نشدن، صفحه برنامه ممکن است نمایش داده نشود.

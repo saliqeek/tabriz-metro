@@ -13,8 +13,9 @@ abstract final class AppConfig {
   static const releasesApi =
       'https://api.github.com/repos/$repoOwner/$repoName/releases';
 
-  /// Public developer site, shown in the Bazaar build instead of GitHub.
-  static const websiteUrl = 'https://ir-dev.ir/';
+  /// Public project website, shown in the Bazaar build instead of GitHub.
+  /// Source: https://github.com/saliqeek/tabriz-metro-website
+  static const websiteUrl = 'https://metrotabriz.loc.cc/';
 
   static const developerEmail = 'dev.cfg.ir@gmail.com';
 
