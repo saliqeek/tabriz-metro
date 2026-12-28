@@ -34,7 +34,8 @@ val bazaarStore: Boolean = dartDefines.split(",").any { encoded ->
 
 android {
     namespace = "ir.irdev.tabriz_metro"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23.x requires compileSdk 37 or later.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
